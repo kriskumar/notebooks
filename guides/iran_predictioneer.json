@@ -1,0 +1,260 @@
+{
+ "title": "Iran conflict: where do the actors settle?",
+ "motivation": "A Bueno de Mesquita style *Predictioneer* model of the Iran conflict. Each actor has a **position** (0 = peace deal, 100 = war), a **power** and a **salience** (how much they care). The naive forecast is the power\u00d7salience-weighted average of starting positions. The question here is whether bargaining dynamics leave the outcome at that average or pull it somewhere else, and which actor's commitment is pivotal.\n\nTwo mechanisms run side by side. **Best response**: actors move toward the weighted pull of the others. **Expected utility**: the classic BdM challenge game, which converges on the weighted median and its pivotal actor.",
+ "assumptions": [
+  "**Four actors** (Willow Run Capital roster): US maximalist (power 0.9, salience 1.0, position 100), US populist (0.85, 0.85, 25), Iran interim council (0.4, 1.0, 45) and Gulf States (0.75, 1.0, 80).",
+  "**Weight = power \u00d7 salience.** The headline forecast is the weight-averaged position.",
+  "**move_speed** (0.5) sets how far an actor moves toward its target each step. The run lasts 60 steps.",
+  "No exogenous shocks are scheduled in this notebook. Recipes change scores directly in the actors table.",
+  "Both mechanisms read the same table, so any edit is reflected in both lines."
+ ],
+ "results": "1. **The equilibrium is hawkish, not the starting average.** The round-0 weighted mean is **67.1**. Best response settles at **81.5** and expected utility at **80.0**, because the salience-1.0 maximalist anchors everyone upward and the Gulf States are the pivotal median.\n2. **The maximalist's commitment is the swing factor.** Cut its salience to **0.3** and expected utility drops to **45**, a negotiated outcome, while best response falls to 66.8. At salience 0.5, expected utility still holds at 75.6, so the flip happens between 0.3 and 0.5.\n3. **The Gulf States are pivotal for the median.** Move them to 40 and expected utility follows to **40**.\n4. **A stronger populist moves best response but not the median.** At power 1.0 and salience 1.0, best response drops to 63.3 while expected utility stays at 80, because the pivot is still the Gulf States.\n5. **Slower bargaining is still hawkish.** With move_speed 0.1, best response reaches 74.4 by step 60, while expected utility stays at 80.",
+ "limitations": [
+  "The four actors' scores are judgement calls. The model shows the consequences of those inputs; it does not validate them.",
+  "One issue dimension only, with no coalitions, side payments or information asymmetry.",
+  "Positions are not probabilities: 80 means a hawkish settlement, not an 80% chance of war."
+ ],
+ "metric_labels": {
+  "results.best_response.summary.initial_position": "round-0 weighted mean",
+  "results.best_response.summary.equilibrium_position": "best response: equilibrium",
+  "results.expected_utility.summary.equilibrium_position": "expected utility: equilibrium",
+  "results.best_response.time_series.weighted_position": "best response",
+  "results.expected_utility.time_series.weighted_position": "expected utility"
+ },
+ "recipes": [
+  {
+   "name": "Baseline roster",
+   "settings": {},
+   "expect": "Weighted mean 67.1, but both mechanisms escalate: best response about 81.5, expected utility 80.",
+   "check": {
+    "results.best_response.summary.initial_position": [
+     67.0,
+     67.2
+    ],
+    "results.best_response.summary.equilibrium_position": [
+     81.0,
+     82.0
+    ],
+    "results.expected_utility.summary.equilibrium_position": [
+     79.9,
+     80.1
+    ]
+   },
+   "plot": [
+    "results.best_response.time_series.weighted_position",
+    "results.expected_utility.time_series.weighted_position"
+   ]
+  },
+  {
+   "name": "US maximalist commitment collapses (salience 0.3)",
+   "settings": {
+    "actors_sl": [
+     {
+      "name": "US maximalist (Rubio/Hegseth)",
+      "power": 0.9,
+      "salience": 0.3,
+      "position": 100.0
+     },
+     {
+      "name": "US Populist (Vance/2026 base)",
+      "power": 0.85,
+      "salience": 0.85,
+      "position": 25.0
+     },
+     {
+      "name": "Iran interim council",
+      "power": 0.4,
+      "salience": 1.0,
+      "position": 45.0
+     },
+     {
+      "name": "Gulf States",
+      "power": 0.75,
+      "salience": 1.0,
+      "position": 80.0
+     }
+    ]
+   },
+   "expect": "In the actors table, set the US maximalist's salience to 0.3. Expected utility flips to about 45, a negotiated settlement.",
+   "check": {
+    "results.expected_utility.summary.equilibrium_position": [
+     44.0,
+     46.0
+    ],
+    "results.best_response.summary.equilibrium_position": [
+     66.0,
+     67.5
+    ]
+   },
+   "observe": [
+    "results.best_response.summary.initial_position"
+   ],
+   "plot": [
+    "results.best_response.time_series.weighted_position",
+    "results.expected_utility.time_series.weighted_position"
+   ]
+  },
+  {
+   "name": "Partial wobble (salience 0.5)",
+   "settings": {
+    "actors_sl": [
+     {
+      "name": "US maximalist (Rubio/Hegseth)",
+      "power": 0.9,
+      "salience": 0.5,
+      "position": 100.0
+     },
+     {
+      "name": "US Populist (Vance/2026 base)",
+      "power": 0.85,
+      "salience": 0.85,
+      "position": 25.0
+     },
+     {
+      "name": "Iran interim council",
+      "power": 0.4,
+      "salience": 1.0,
+      "position": 45.0
+     },
+     {
+      "name": "Gulf States",
+      "power": 0.75,
+      "salience": 1.0,
+      "position": 80.0
+     }
+    ]
+   },
+   "expect": "Not enough to flip: expected utility stays hawkish at about 75.6.",
+   "check": {
+    "results.expected_utility.summary.equilibrium_position": [
+     75.0,
+     76.2
+    ]
+   },
+   "observe": [
+    "results.best_response.summary.equilibrium_position",
+    "results.best_response.summary.initial_position"
+   ],
+   "plot": [
+    "results.best_response.time_series.weighted_position",
+    "results.expected_utility.time_series.weighted_position"
+   ]
+  },
+  {
+   "name": "Gulf States turn dovish (position 40)",
+   "settings": {
+    "actors_sl": [
+     {
+      "name": "US maximalist (Rubio/Hegseth)",
+      "power": 0.9,
+      "salience": 1.0,
+      "position": 100.0
+     },
+     {
+      "name": "US Populist (Vance/2026 base)",
+      "power": 0.85,
+      "salience": 0.85,
+      "position": 25.0
+     },
+     {
+      "name": "Iran interim council",
+      "power": 0.4,
+      "salience": 1.0,
+      "position": 45.0
+     },
+     {
+      "name": "Gulf States",
+      "power": 0.75,
+      "salience": 1.0,
+      "position": 40.0
+     }
+    ]
+   },
+   "expect": "In the actors table, set the Gulf States' position to 40. As the pivotal median they drag expected utility to about 40.",
+   "check": {
+    "results.expected_utility.summary.equilibrium_position": [
+     39.5,
+     40.5
+    ]
+   },
+   "observe": [
+    "results.best_response.summary.equilibrium_position",
+    "results.best_response.summary.initial_position"
+   ],
+   "plot": [
+    "results.best_response.time_series.weighted_position",
+    "results.expected_utility.time_series.weighted_position"
+   ]
+  },
+  {
+   "name": "Populist base at full strength",
+   "settings": {
+    "actors_sl": [
+     {
+      "name": "US maximalist (Rubio/Hegseth)",
+      "power": 0.9,
+      "salience": 1.0,
+      "position": 100.0
+     },
+     {
+      "name": "US Populist (Vance/2026 base)",
+      "power": 1.0,
+      "salience": 1.0,
+      "position": 25.0
+     },
+     {
+      "name": "Iran interim council",
+      "power": 0.4,
+      "salience": 1.0,
+      "position": 45.0
+     },
+     {
+      "name": "Gulf States",
+      "power": 0.75,
+      "salience": 1.0,
+      "position": 80.0
+     }
+    ]
+   },
+   "expect": "Best response falls to about 63.3, but expected utility stays at 80 because the Gulf States are still pivotal.",
+   "check": {
+    "results.best_response.summary.equilibrium_position": [
+     62.8,
+     63.8
+    ],
+    "results.expected_utility.summary.equilibrium_position": [
+     79.9,
+     80.1
+    ]
+   },
+   "observe": [
+    "results.best_response.summary.initial_position"
+   ],
+   "plot": [
+    "results.best_response.time_series.weighted_position",
+    "results.expected_utility.time_series.weighted_position"
+   ]
+  },
+  {
+   "name": "Slow bargaining (move_speed 0.1)",
+   "settings": {
+    "move_speed_sl": 0.1
+   },
+   "expect": "Best response climbs more slowly (about 74.4 at step 60). Expected utility still reaches 80.",
+   "check": {
+    "results.best_response.summary.equilibrium_position": [
+     73.9,
+     74.9
+    ],
+    "results.expected_utility.summary.equilibrium_position": [
+     79.9,
+     80.1
+    ]
+   },
+   "plot": [
+    "results.best_response.time_series.weighted_position",
+    "results.expected_utility.time_series.weighted_position"
+   ]
+  }
+ ]
+}
