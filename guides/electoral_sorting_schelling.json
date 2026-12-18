@@ -1,0 +1,106 @@
+{
+ "title": "Does mild partisan preference produce sorted counties?",
+ "motivation": "Migration-based electoral forecasts (\"Virginiafication\" versus \"Floridification\" of states such as Texas, Georgia and Ohio) assume that people moving between places sort themselves politically, and that the sorting shows up in county results. A common inference runs backwards: counties are sorted, so voters must strongly prefer co-partisan neighbours.\n\nThis notebook is a Schelling segregation model (*The Model Thinker*, ch. 15/19) that tests that inference. Households of two parties live on a 40 × 40 grid of precincts. Each household checks the share of its occupied neighbours who share its party. Below `similarity_threshold` it moves to a random empty precinct; otherwise it stays. Nobody changes party. The questions are how much sorting a mild preference produces, how fast, and what limits it.",
+ "assumptions": [
+  "**40 × 40 grid** of precincts that wraps at the edges; each household has up to 8 neighbours.",
+  "**90% of precincts occupied** (`density` 0.9), leaving 160 empty precincts to move into.",
+  "**Minority party share 45%.** A random layout gives a sorting index of about 0.50 at the start.",
+  "**Threshold 0.35:** a household is content when at least 35% of its occupied neighbours share its party, so it is happy being in the local minority.",
+  "Discontent households move to a uniformly random empty precinct, one at a time in random order. Moving is free and there is no housing market.",
+  "The sorting index is the average share of same-party neighbours. One step is one migration period; the run lasts 80. Runs are seeded (seed 42)."
+ ],
+ "results": "1. **Sorting far exceeds the preference that causes it.** With a 35% threshold, the sorting index rises from **0.50 to 0.747**: the average household ends up with three-quarters co-partisan neighbours. **99.6%** of households are content.\n2. **It happens fast.** The index is already **0.717 after 5 periods** and **0.734 after 10**, so nearly all of the sorting is done in the first few periods.\n3. **There is a floor below which nothing much happens.** At a threshold of **0.25** the index only reaches **0.564**. Between 0.25 and 0.30 it jumps to **0.761**. Thresholds of 0.30 and 0.35 give similar results because, with 8 neighbours, both mean \"at least 3 co-partisans\".\n4. **Stronger preferences sort more.** At 0.5 the index reaches **0.863**; at 0.6 it reaches **0.973**, close to complete separation.\n5. **Very strong preferences produce gridlock, not segregation.** At 0.8 almost nobody can find a place to settle: only **18%** are content and the index stays at **0.578**.\n6. **Housing supply only binds when it is zero.** At density 0.99 (16 empty precincts) the index still reaches **0.709**, close to the 0.747 baseline. Only at density 1.0, with no empty precincts at all, does sorting stop: the index stays at **0.515** and 14% of households are stuck discontent.\n\n*Note:* the Analysis tab says raising density toward 1.0 makes sorting stall \"regardless of preference\". In this model a handful of empty precincts is enough for sorting to proceed almost fully; the stall only happens at exactly full occupancy.",
+ "limitations": [
+  "Households move to a random empty precinct, not to a better one, and moving has no cost. Real migration is driven by jobs, prices and family, with politics a minor factor.",
+  "Party identity is fixed. In practice conversion and generational turnover also change county results.",
+  "One grid of 1,440 households stands in for a state; there is no link from precinct sorting to county vote shares or electoral votes.",
+  "A period has no calendar length, so \"fast\" means within a few rounds of moving, not a number of years.",
+  "Single seeded run: no ensemble, so small differences between nearby settings may be partly noise."
+ ],
+ "output": "out",
+ "metric_labels": {
+  "out.time_series.segregation_index@0": "sorting index at the start",
+  "out.time_series.segregation_index@5": "sorting index after 5 periods",
+  "out.time_series.segregation_index@10": "sorting index after 10 periods",
+  "out.summary.final_segregation_index": "final sorting index",
+  "out.summary.final_happy_fraction": "final share content with their precinct",
+  "out.summary.mean_segregation_index": "mean sorting index over the run",
+  "out.time_series.segregation_index": "partisan sorting index",
+  "out.time_series.happy_fraction": "share content with their precinct"
+ },
+ "recipes": [
+  {
+   "name": "Baseline: households content as a 35% minority",
+   "settings": {},
+   "expect": "The sorting index rises from 0.50 to about 0.747, most of it within 5 periods. 99.6% of households end up content.",
+   "check": {
+    "out.time_series.segregation_index@0": [0.495, 0.505],
+    "out.time_series.segregation_index@5": [0.71, 0.725],
+    "out.summary.final_segregation_index": [0.74, 0.755],
+    "out.summary.final_happy_fraction": [0.99, 1.0]
+   },
+   "observe": ["out.time_series.segregation_index@10"],
+   "plot": ["out.time_series.segregation_index", "out.time_series.happy_fraction"]
+  },
+  {
+   "name": "Below the floor (threshold 0.25)",
+   "settings": {"similarity_threshold_sl": 0.25},
+   "expect": "Little sorting: the index only reaches about 0.564 and everyone is content.",
+   "check": {
+    "out.summary.final_segregation_index": [0.555, 0.573],
+    "out.summary.final_happy_fraction": [0.995, 1.0]
+   },
+   "plot": ["out.time_series.segregation_index"]
+  },
+  {
+   "name": "Preference for a co-partisan majority (threshold 0.5)",
+   "settings": {"similarity_threshold_sl": 0.5},
+   "expect": "Wanting at least half your neighbours on your side pushes the index to about 0.863.",
+   "check": {
+    "out.summary.final_segregation_index": [0.855, 0.872]
+   },
+   "plot": ["out.time_series.segregation_index"]
+  },
+  {
+   "name": "Strong preference (threshold 0.6)",
+   "settings": {"similarity_threshold_sl": 0.6},
+   "expect": "Near-complete separation: the index reaches about 0.973 with everyone content.",
+   "check": {
+    "out.summary.final_segregation_index": [0.965, 0.98],
+    "out.summary.final_happy_fraction": [0.995, 1.0]
+   },
+   "plot": ["out.time_series.segregation_index"]
+  },
+  {
+   "name": "Gridlock (threshold 0.8)",
+   "settings": {"similarity_threshold_sl": 0.8},
+   "expect": "Too demanding to settle: only about 18% are content and the index stays near 0.578.",
+   "check": {
+    "out.summary.final_happy_fraction": [0.17, 0.195],
+    "out.summary.final_segregation_index": [0.57, 0.586]
+   },
+   "plot": ["out.time_series.segregation_index", "out.time_series.happy_fraction"]
+  },
+  {
+   "name": "Tight housing (density 0.99)",
+   "settings": {"density_sl": 0.99},
+   "expect": "Only 16 empty precincts, yet sorting still reaches about 0.709, close to the baseline.",
+   "check": {
+    "out.summary.final_segregation_index": [0.7, 0.718]
+   },
+   "observe": ["out.summary.final_happy_fraction"],
+   "plot": ["out.time_series.segregation_index"]
+  },
+  {
+   "name": "No empty precincts (density 1.0)",
+   "settings": {"density_sl": 1.0},
+   "expect": "Nobody can move: the index stays at its starting value of about 0.515 and about 14% of households remain discontent.",
+   "check": {
+    "out.summary.final_segregation_index": [0.51, 0.52],
+    "out.time_series.segregation_index@0": [0.51, 0.52],
+    "out.summary.final_happy_fraction": [0.85, 0.865]
+   },
+   "plot": ["out.time_series.segregation_index"]
+  }
+ ]
+}

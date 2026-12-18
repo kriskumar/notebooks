@@ -1,0 +1,216 @@
+{
+ "title": "Mortgage rate shocks: does a fixed-rate system stop the cascade?",
+ "motivation": "Fixed-rate mortgages do not remove rate risk. They change how fast payment stress passes from one household to the next: under variable rates a hike hits every borrower at once, while under fixed rates it reaches only households at reset or refinancing. This model asks whether that lower **transmission rate** changes the size of a housing stress episode, or only its timing.\n\nHouseholds sit on a scale-free (Barabási–Albert) network of financial links. A stressed household passes stress to each linked, unstressed neighbour with probability `beta` per month and cures (refinancing, forbearance) with probability `gamma`. `beta` stands in for the mortgage regime; `gamma` stands in for cure policy.",
+ "assumptions": [
+  "**800 households** on a Barabási–Albert network with an average of **8 links** each: a few hub households have many links and most have few.",
+  "**Transmission** (`beta` 0.18 per link per month) represents a variable-rate regime. A fixed-rate regime is modelled as a lower `beta`.",
+  "**Cure rate** (`gamma` 0.06 per month) covers refinancing and forbearance. Cured households never become stressed again.",
+  "**8 households** start in stress. The run lasts **120 months**, and the network and seeds are fixed (seed 42), so every run is deterministic.",
+  "Updates are synchronous: every household reads its neighbours' current state, then all move together."
+ ],
+ "results": "1. **At default settings almost everyone is hit.** Stress peaks at **637 of 800** households at month 7, and **99.9%** of households have been through stress by month 120.\n2. **Halving transmission (a partly fixed-rate system) mostly delays the episode.** At `beta` 0.09 the peak falls to **543** (−15%) and the share ever stressed is still **99%**. The difference is timing: at month 5 there are 110 stressed households instead of 462.\n3. **Only a much lower transmission rate shrinks the total.** At `beta` 0.03 the peak is **273** and the share ever stressed is **86%**; stress is still at 222 households at month 20, so the episode is flatter and longer.\n4. **The notebook's R₀ = beta/gamma rule does not hold on this network.** At `beta` 0.01, beta/gamma is 0.17, well under 1, yet **43%** of households end up stressed. Each stressed household tries every linked neighbour each month, and hubs have dozens of links, so the cascade threshold sits far below beta/gamma = 1.\n5. **Cure policy alone does not stop a variable-rate cascade.** Raising `gamma` to 0.20 cuts the peak to **439** but 98% are still hit. Even at `gamma` 1.0, 57% are hit.\n6. **Fixed rates and cure policy together stop it.** At `beta` 0.02 and `gamma` 0.15, stress never spreads beyond the seeds: peak **9**, share ever stressed **1.6%**. At `gamma` 0.12 with the same `beta`, 41% are hit, so the threshold lies between those two cure rates.\n7. **Sparser links shelter households.** With an average of 2 links, 72% are hit and the peak is 317. With 16 links, everyone is hit and the peak is 698.\n\n*Note:* the Analysis tab says R₀ = beta/gamma = 3.0 and that the cascade dies below R₀ = 1. In this network model the cascade dies only when beta/gamma is far below 1 (about 0.13 to 0.17 at `beta` 0.02). The tab's other points (peak falls more than the total, cure rate is the policy lever, more links mean a bigger cascade) do reproduce.",
+ "limitations": [
+  "Stress spreads only through links between households. There is no common shock to all borrowers, no house prices, and no bank balance sheets.",
+  "One `beta` stands in for the whole mortgage regime. Real fixed-rate systems have staggered resets, which would show up as time-varying transmission.",
+  "Cured households are immune for the rest of the run, so repeated rate cycles are not modelled.",
+  "The attack rate counts only cured households, so it understates the share ever stressed when a run ends with households still in stress (for example `beta` 0.01 at 120 months)."
+ ],
+ "output": "out",
+ "metric_labels": {
+  "out.summary.peak_infected": "peak households in stress",
+  "out.summary.attack_rate": "share of households ever stressed (cured by run end)",
+  "out.time_series.infected@5": "households in stress at month 5",
+  "out.time_series.infected@10": "households in stress at month 10",
+  "out.time_series.infected@20": "households in stress at month 20",
+  "out.final_state.susceptible": "households never stressed",
+  "out.time_series.infected": "households in stress",
+  "out.time_series.recovered": "cured households",
+  "out.time_series.susceptible": "households never stressed",
+  "out.time_series.infected@7": "households in stress at month 7"
+ },
+ "recipes": [
+  {
+   "name": "Baseline: variable-rate transmission",
+   "settings": {},
+   "expect": "Stress peaks at 637 households in month 7 and 99.9% of the 800 households are hit.",
+   "check": {
+    "out.summary.peak_infected": [
+     630,
+     644
+    ],
+    "out.summary.attack_rate": [
+     0.995,
+     1.0
+    ],
+    "out.time_series.infected@10": [
+     575,
+     591
+    ],
+    "out.time_series.infected@7": [
+     630,
+     644
+    ]
+   },
+   "observe": [
+    "out.time_series.infected@5",
+    "out.final_state.susceptible"
+   ],
+   "plot": [
+    "out.time_series.infected",
+    "out.time_series.recovered"
+   ]
+  },
+  {
+   "name": "Half the transmission (beta 0.09)",
+   "settings": {
+    "beta_sl": 0.09
+   },
+   "expect": "The peak falls only to 543 and 99% are still hit. The episode starts later: 110 households in stress at month 5 against 462 at baseline.",
+   "check": {
+    "out.summary.peak_infected": [
+     537,
+     549
+    ],
+    "out.summary.attack_rate": [
+     0.985,
+     0.995
+    ],
+    "out.time_series.infected@5": [
+     105,
+     115
+    ]
+   },
+   "observe": [
+    "out.time_series.infected@10",
+    "out.time_series.infected@20"
+   ],
+   "plot": [
+    "out.time_series.infected",
+    "out.time_series.recovered"
+   ]
+  },
+  {
+   "name": "Mostly fixed-rate (beta 0.03)",
+   "settings": {
+    "beta_sl": 0.03
+   },
+   "expect": "A flatter, longer episode: peak 273, still 222 in stress at month 20, and 86% hit in total.",
+   "check": {
+    "out.summary.peak_infected": [
+     268,
+     278
+    ],
+    "out.summary.attack_rate": [
+     0.855,
+     0.87
+    ],
+    "out.time_series.infected@20": [
+     217,
+     227
+    ]
+   },
+   "observe": [
+    "out.final_state.susceptible"
+   ],
+   "plot": [
+    "out.time_series.infected",
+    "out.time_series.recovered"
+   ]
+  },
+  {
+   "name": "beta/gamma below 1 still cascades (beta 0.01)",
+   "settings": {
+    "beta_sl": 0.01
+   },
+   "expect": "beta/gamma is 0.17, yet 43% of households end up stressed (peak 112). The R₀ = beta/gamma rule does not apply on this network.",
+   "check": {
+    "out.summary.attack_rate": [
+     0.42,
+     0.435
+    ],
+    "out.summary.peak_infected": [
+     109,
+     115
+    ]
+   },
+   "observe": [
+    "out.final_state.susceptible",
+    "out.final_state.infected"
+   ],
+   "plot": [
+    "out.time_series.infected",
+    "out.time_series.recovered"
+   ]
+  },
+  {
+   "name": "Cure policy alone (gamma 0.20)",
+   "settings": {
+    "gamma_sl": 0.2
+   },
+   "expect": "Faster refinancing and forbearance cut the peak to 439, but 98% are still hit under variable-rate transmission.",
+   "check": {
+    "out.summary.peak_infected": [
+     433,
+     445
+    ],
+    "out.summary.attack_rate": [
+     0.975,
+     0.99
+    ]
+   },
+   "plot": [
+    "out.time_series.infected",
+    "out.time_series.recovered"
+   ]
+  },
+  {
+   "name": "Fixed rates plus cure policy (beta 0.02, gamma 0.15)",
+   "settings": {
+    "beta_sl": 0.02,
+    "gamma_sl": 0.15
+   },
+   "expect": "The cascade never starts: the peak is 9 households and only 1.6% are ever stressed.",
+   "check": {
+    "out.summary.peak_infected": [
+     8,
+     10
+    ],
+    "out.summary.attack_rate": [
+     0.01,
+     0.02
+    ]
+   },
+   "observe": [
+    "out.final_state.susceptible"
+   ],
+   "plot": [
+    "out.time_series.infected",
+    "out.time_series.recovered"
+   ]
+  },
+  {
+   "name": "Sparse financial links (2 per household)",
+   "settings": {
+    "avg_degree_sl": 2
+   },
+   "expect": "With fewer links, 72% are hit and the peak is 317, at the same beta.",
+   "check": {
+    "out.summary.attack_rate": [
+     0.71,
+     0.73
+    ],
+    "out.summary.peak_infected": [
+     311,
+     323
+    ]
+   },
+   "observe": [
+    "out.final_state.susceptible"
+   ],
+   "plot": [
+    "out.time_series.infected",
+    "out.time_series.recovered"
+   ]
+  }
+ ]
+}

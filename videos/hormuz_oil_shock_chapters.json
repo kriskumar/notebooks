@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 20.9
+ },
+ {
+  "name": "Baseline: 86% closure, first 100 days",
+  "start": 43.0
+ },
+ {
+  "name": "Extended closure: one year",
+  "start": 57.9
+ },
+ {
+  "name": "No stabilisers (no pipelines, SPR or demand response)",
+  "start": 72.0
+ },
+ {
+  "name": "No SPR release",
+  "start": 88.5
+ },
+ {
+  "name": "Panic pricing (price sensitivity 16)",
+  "start": 97.2
+ },
+ {
+  "name": "Full Saudi pipeline (7 mb/d bypass)",
+  "start": 111.4
+ },
+ {
+  "name": "The Analysis tab's ceasefire setting (max disruption 0)",
+  "start": 126.0
+ },
+ {
+  "name": "Limitations",
+  "start": 143.5
+ }
+]

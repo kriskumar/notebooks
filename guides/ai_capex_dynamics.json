@@ -1,0 +1,126 @@
+{
+ "title": "AI capex: can the returns arrive before the jobs go?",
+ "motivation": "Big Tech is spending heavily on AI infrastructure on the strength of high valuations, while returns arrive with a lag of several years. At the same time, the infrastructure displaces some of the tech workforce whose activity generates AI revenue. This model asks whether **revenue peaks and then declines even as infrastructure keeps growing**, and what has to be true for the investment to pay off.\n\nFour stocks interact: a **deployment pipeline** of committed capex, installed **AI infrastructure**, Big Tech **market cap** and **tech employment**. Capex scales with market cap. Market cap moves with the gap between actual and expected ROI. AI revenue is infrastructure times a yield, scaled by the employment ratio, so job losses cut revenue directly.",
+ "assumptions": [
+  "**Start:** $400B in the deployment pipeline, $500B of installed AI infrastructure, a $15T market cap and 6M tech workers.",
+  "**Capex** is $200B/yr scaled by market cap relative to $15T. It deploys with a **4-year** average lag, and installed capacity retires over **8 years**.",
+  "**AI revenue** = infrastructure × 0.15/yr × (employment / 6M). Actual ROI is therefore 15% times the employment ratio.",
+  "**Expected ROI is 20%.** Market cap changes at 0.3 × (actual ROI − expected ROI) per year. Market cap has a floor of $1T.",
+  "**Employment** rises with hiring at 5%/yr and falls by 0.001M workers per $B of infrastructure per year (0.5M/yr at the start, against 0.3M/yr of hiring).",
+  "**P/E** is market cap divided by AI revenue. Revenue is floored at a tiny number, so P/E becomes meaningless once revenue reaches zero.",
+  "Euler integration with a 0.5-year step over 20 years."
+ ],
+ "results": "1. **Revenue peaks, then collapses.** AI revenue rises from $75B to a peak of **$87.3B at year 4**, then falls to zero. Tech employment falls from 6M to **0.19M by year 10** and to zero by year 12, while infrastructure peaks at $1,134B and ends at $1,047B.\n2. **Valuation never rises.** Actual ROI starts at 15% against 20% expected, and job losses push it lower, so market cap falls every period: **$13.6T** at year 5, **$11.1T** at year 10, **$6.0T** at year 20. P/E falls from 200 to 160 at year 4, then climbs to 2,226 at year 10 as revenue disappears.\n3. **The 'arms race' is not a bubble in this model.** Doubling capex to $400B with a 30% expected ROI doubles infrastructure (ends at $2,010B) and lifts peak revenue to $108B, but market cap never goes above its starting $15T and employment is gone by year 10.\n4. **Rapid displacement brings the collapse forward.** With twice the displacement and hiring at 3%, revenue never rises above its starting $75B, employment reaches zero by year 6, and market cap ends at **$5.1T**.\n5. **The 'soft landing' only delays the collapse.** With a 25% revenue yield, a 3-year lag and half the displacement, revenue peaks at **$244B** at year 8 and market cap rises to **$16.7T**, but employment still falls to 1.1M by year 16 and to zero by year 20; market cap ends at **$11.5T**.\n6. **Displacement is the variable that decides the outcome.** At 0.0003 (less than a third of baseline), hiring outpaces displacement: employment ends at **6.7M**, revenue at **$219B**. Market cap still drifts down to **$12.4T** because actual ROI stays below 20%.\n7. **Both conditions are needed for valuations to rise.** With displacement at 0.0003 and expected ROI cut to 15%, market cap ends at **$16.4T**. Cutting expected ROI alone does not help: employment still goes to zero and market cap ends at $8.2T.\n\n*Note:* the Analysis tab describes the Capex Arms Race as 'maximum bubble dynamics before inevitable crash'. Market cap never rises above $15T in that scenario, so there is no bubble phase, only a slower decline. The tab's 'revenue peaks then declines despite growing infrastructure' does reproduce. In all four preset scenarios, tech employment reaches zero within 20 years; that is a property of the displacement rule, not a calibrated forecast. The README's '$400B in AI infrastructure spending' is the Arms Race setting; the default is $200B/yr.",
+ "limitations": [
+  "Revenue is proportional to tech employment, so displacing all tech workers drives AI revenue to zero. That link is far stronger than in reality, where AI revenue comes from the whole economy.",
+  "Displacement is linear in installed infrastructure with no saturation, so employment reaches zero in most scenarios.",
+  "Market cap reacts only to the ROI gap. There are no interest rates, earnings outside AI, or investor sentiment.",
+  "P/E is not meaningful once AI revenue reaches zero (it divides by a tiny floor).",
+  "Parameters are illustrative, not estimated from company data."
+ ],
+ "metric_labels": {
+  "results.ai_revenue@0": "AI revenue at start ($B/yr)",
+  "results.ai_revenue@4": "AI revenue at year 4 ($B/yr)",
+  "results.ai_revenue:max": "peak AI revenue ($B/yr)",
+  "results.ai_revenue": "AI revenue at year 20 ($B/yr)",
+  "results.tech_employment@6": "tech employment at year 6 (million)",
+  "results.tech_employment@10": "tech employment at year 10 (million)",
+  "results.tech_employment@16": "tech employment at year 16 (million)",
+  "results.tech_employment": "tech employment at year 20 (million)",
+  "results.market_cap@5": "market cap at year 5 ($T)",
+  "results.market_cap@10": "market cap at year 10 ($T)",
+  "results.market_cap": "market cap at year 20 ($T)",
+  "results.market_cap:max": "highest market cap ($T)",
+  "results.ai_infrastructure:max": "peak AI infrastructure ($B)",
+  "results.ai_infrastructure": "AI infrastructure at year 20 ($B)",
+  "results.pe_ratio@0": "P/E at start",
+  "results.pe_ratio@4": "P/E at year 4",
+  "results.pe_ratio@10": "P/E at year 10"
+ },
+ "recipes": [
+  {
+   "name": "Baseline: current trajectory",
+   "settings": {},
+   "expect": "AI revenue peaks at about $87B in year 4 and then collapses as employment falls to 0.19M by year 10. Market cap falls from $15T to about $6.0T.",
+   "check": {
+    "results.ai_revenue@4": [86.0, 88.5],
+    "results.tech_employment@10": [0.17, 0.2],
+    "results.market_cap": [5.9, 6.15],
+    "results.market_cap@10": [10.9, 11.25],
+    "results.ai_infrastructure:max": [1120.0, 1150.0]
+   },
+   "observe": ["results.ai_revenue@0", "results.market_cap@5", "results.pe_ratio@0", "results.pe_ratio@4", "results.pe_ratio@10", "results.ai_infrastructure"],
+   "plot": ["results.ai_revenue", "results.tech_employment", "results.market_cap"]
+  },
+  {
+   "name": "Capex arms race",
+   "settings": {"base_capex_rate": 400, "expected_roi": 0.3, "valuation_sensitivity": 0.15},
+   "expect": "Infrastructure doubles to about $2,010B and revenue peaks near $108B, but market cap never rises above $15T and ends near $6.9T.",
+   "check": {
+    "results.ai_infrastructure": [1980.0, 2040.0],
+    "results.ai_revenue:max": [106.5, 109.5],
+    "results.market_cap:max": [14.99, 15.01],
+    "results.market_cap": [6.75, 6.95]
+   },
+   "observe": ["results.tech_employment@10"],
+   "plot": ["results.ai_infrastructure", "results.ai_revenue", "results.market_cap"]
+  },
+  {
+   "name": "Rapid displacement",
+   "settings": {"displacement_intensity": 0.002, "base_hiring_rate": 0.03},
+   "expect": "Revenue never rises above its starting $75B, employment is gone by year 6, and market cap ends near $5.1T.",
+   "check": {
+    "results.ai_revenue:max": [74.9, 75.1],
+    "results.tech_employment@6": [0.0, 0.01],
+    "results.market_cap": [5.05, 5.2]
+   },
+   "plot": ["results.ai_revenue", "results.tech_employment", "results.market_cap"]
+  },
+  {
+   "name": "Soft landing",
+   "settings": {"revenue_per_capacity": 0.25, "deployment_lag": 3, "displacement_intensity": 0.0005},
+   "expect": "Revenue peaks near $244B and market cap rises to $16.7T, but employment still falls to 1.1M by year 16 and zero by year 20. Market cap ends near $11.5T.",
+   "check": {
+    "results.ai_revenue:max": [240.0, 247.5],
+    "results.market_cap:max": [16.4, 16.9],
+    "results.tech_employment@16": [1.04, 1.1],
+    "results.market_cap": [11.35, 11.75]
+   },
+   "observe": ["results.tech_employment"],
+   "plot": ["results.ai_revenue", "results.tech_employment", "results.market_cap"]
+  },
+  {
+   "name": "Low displacement (0.0003)",
+   "settings": {"displacement_intensity": 0.0003},
+   "expect": "Hiring outpaces displacement: employment ends at 6.7M and revenue at about $219B. Market cap still drifts down to about $12.4T.",
+   "check": {
+    "results.tech_employment": [6.6, 6.75],
+    "results.ai_revenue": [216.0, 223.0],
+    "results.market_cap": [12.2, 12.55]
+   },
+   "plot": ["results.ai_revenue", "results.tech_employment", "results.market_cap"]
+  },
+  {
+   "name": "Low displacement and realistic expectations",
+   "settings": {"displacement_intensity": 0.0003, "expected_roi": 0.15},
+   "expect": "The only setting here where valuations rise: market cap ends at about $16.4T, with 6.2M tech workers and $235B of revenue.",
+   "check": {
+    "results.market_cap": [16.2, 16.65],
+    "results.tech_employment": [6.1, 6.25],
+    "results.ai_revenue": [231.5, 239.0]
+   },
+   "plot": ["results.ai_revenue", "results.tech_employment", "results.market_cap"]
+  },
+  {
+   "name": "Lower expectations alone (expected ROI 15%)",
+   "settings": {"expected_roi": 0.15},
+   "expect": "Not enough on its own: employment still reaches zero and market cap ends near $8.2T.",
+   "check": {
+    "results.market_cap": [8.05, 8.3],
+    "results.tech_employment": [0.0, 0.01]
+   },
+   "observe": ["results.ai_revenue:max"],
+   "plot": ["results.ai_revenue", "results.tech_employment", "results.market_cap"]
+  }
+ ]
+}

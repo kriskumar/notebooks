@@ -1,0 +1,44 @@
+{
+  "card": 2527,
+  "abstractABM": {
+    "model_class": "IncumbentDefectionModel",
+    "description": "Query volume defecting from an ad-monetised incumbent to alternative engines, and the share at which the incumbent's ad model breaks.",
+    "parameters": {
+      "n_agents": 2000,
+      "p": 0.008,
+      "q": 0.42,
+      "viability_threshold": 0.5
+    },
+    "simulation": {
+      "seed": 42,
+      "steps": 80
+    },
+    "labels": {
+      "params": {
+        "n_agents": "query-stream owners",
+        "p": "p \u2014 spontaneous defection (curiosity / dissatisfaction)",
+        "q": "q \u2014 imitation (alternatives' network effect)",
+        "viability_threshold": "ad-model viability threshold (defected share)",
+        "steps": "steps (quarters)"
+      },
+      "states": {
+        "incumbent": "queries Google",
+        "defector": "queries Kagi / SearXNG / ChatGPT"
+      },
+      "metrics": {
+        "defectors": "defected query streams",
+        "defector_share": "share of query volume on alternatives",
+        "incumbent_share": "share of query volume retained by the incumbent",
+        "ad_revenue": "incumbent ad revenue (normalised, baseline 1.0)",
+        "peak_defection_step": "quarter of peak defection",
+        "ad_model_break_step": "quarter the ad model breaks",
+        "ad_model_survives": "ad model survives the run",
+        "final_incumbent_share": "final incumbent query share",
+        "final_ad_revenue": "final incumbent ad revenue"
+      }
+    },
+    "model_type": "step_based",
+    "model_name": "search_query_fragmentation_bass"
+  },
+  "analysis_markdown": "# Origin\n\n**Channel:** Odd Lots / \ud83e\udd16ai\n**Model type:** ABM \u2014 Bass defection with a monetisation floor\n**Structural question:** How does query volume fragment across competing search\nplatforms when users defect from an incumbent ad-monetised model to alternative\nengines, and at what threshold does the incumbent's ad revenue model break?\n\n**Original question:**\n> What is the realistic monetization path for Google's conversational search\n> pivot, and does the ad model survive if query volume fragments to\n> Kagi/SearXNG/ChatGPT?\n\n## Core mechanism\n\nEach query-stream owner starts on the incumbent. Each step it defects with\nprobability `p + q * f`, where `f` is the share of volume already on\nalternatives. `p` is spontaneous \u2014 dissatisfaction, curiosity, a better answer\nseen once. `q` is imitation, and it compounds: the more volume has already\nmoved, the faster the rest follows.\n\nDefection is absorbing. Nobody comes back, so the trajectory is the **ceiling**\non fragmentation rather than a forecast of it \u2014 a deliberate choice, because the\nquestion is whether the ad model survives the worst case, not what the base case\nlooks like.\n\nThe second layer is the one the plain diffusion curve misses. Ad revenue does\nnot degrade linearly with lost volume: below a floor of retained share, auction\nbid density thins out and revenue per remaining query falls too.\n`viability_threshold` is the defected share at which that starts, and\n`ad_revenue` shows the consequence. This layer only observes \u2014 it never feeds\nback into defection, so the cascade path is identical at any threshold.\n\n## Reading the trajectory\n\n**The two thresholds are independent, and that is the answer to the question.**\n`q/p` (52 here \u2014 overwhelmingly social) sets *when* volume fragments.\n`viability_threshold` sets *whether that fragmentation matters*.\n\nRead three things:\n\n1. **Peak defection quarter.** Near `ln(q/p) / (p+q)`. Before it, the incumbent's\n   dashboards look fine \u2014 this is the phase where fragmentation is dismissed.\n2. **Break quarter vs peak quarter.** At these settings they are the same\n   quarter (11). The monetisation floor is breached at the exact moment\n   defection is fastest \u2014 there is no interval in which the volume loss is\n   visible but the revenue is still intact. Retained share is 48% at the break\n   and normalised revenue is already 0.11.\n3. **Revenue against share.** Revenue crosses below retained share the moment the\n   floor is breached. The incumbent can lose the *business* well before it loses\n   the *majority of queries* \u2014 which is the actual risk to the conversational\n   pivot, and the reason \"we still have most of search\" is not a defence.\n\nPush `viability_threshold` up toward 0.7 (a monetisation model resilient to\nthinner auctions \u2014 subscriptions, commerce, first-party data) and the break\nquarter moves out sharply on an unchanged defection path. That is the lever the\npivot is actually pulling, and this model separates it cleanly from the\nfragmentation it cannot control.\n"
+}

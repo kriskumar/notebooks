@@ -4,54 +4,158 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Goose Macro Models</title>
-  <!-- Include Tailwind CSS via CDN -->
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ['"Space Grotesk"', 'sans-serif'], sans: ['Inter', 'sans-serif'], mono: ['"IBM Plex Mono"', 'monospace'] },
+      colors: { ink: '#0b1120', panel: '#111a2e', line: '#1f2a44', amber: { DEFAULT: '#f59e0b' } } } } };
+  </script>
+  <style>
+    body { background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(245,158,11,.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(56,189,248,.08), transparent 60%), #0b1120; }
+    .grid-bg { background-image: linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px); background-size: 32px 32px; }
+    .card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(245,158,11,.55); box-shadow: 0 18px 40px -18px rgba(245,158,11,.35); }
+    .poster video, .poster img { transition: transform .5s ease; }
+    .card:hover .poster video, .card:hover .poster img { transform: scale(1.03); }
+    .chip[aria-pressed="true"] { background: #f59e0b; color: #0b1120; border-color: #f59e0b; }
+    .chap[data-on="1"] { background: rgba(245,158,11,.14); color: #fcd34d; }
+  </style>
 </head>
-<body class="font-sans text-gray-800 bg-white p-5">
-  <div class="max-w-4xl mx-auto">
-    <!-- Header -->
-    <header class="bg-gray-100 p-6 text-center rounded-lg mb-6">
-      <div class="text-5xl mb-3">🪿</div>
-      <h1 class="text-2xl font-bold mb-2">Goose Macro Models</h1>
-      <p class="text-sm">Interactive system dynamics models — run entirely in your browser</p>
+<body class="font-sans text-slate-200 min-h-screen">
+{% macro model_card(app) %}
+  <article class="card flex flex-col rounded-2xl border border-line bg-panel/80 backdrop-blur overflow-hidden" data-kind="{{ app.kind }}">
+    {% if app.video %}
+    <button class="poster relative aspect-video overflow-hidden bg-black group" data-video="{{ app.video }}"
+            data-title="{{ app.title or app.display_name }}" data-href="{{ app.html_path }}"
+            data-chapters='{{ app.chapters|tojson }}' aria-label="Watch the {{ app.display_name }} explainer">
+      {% if app.poster %}<img src="{{ app.poster }}" alt="" loading="lazy" class="w-full h-full object-cover">
+      {% else %}<video src="{{ app.video }}#t=2" preload="metadata" muted playsinline class="w-full h-full object-cover"></video>{% endif %}
+      <span class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent"></span>
+      <span class="absolute inset-0 flex items-center justify-center">
+        <span class="w-16 h-16 rounded-full bg-amber text-ink flex items-center justify-center text-2xl shadow-lg shadow-amber/30 group-hover:scale-110 transition">▶</span>
+      </span>
+      <span class="absolute left-3 bottom-3 font-mono text-[11px] text-amber bg-ink/80 px-2 py-1 rounded">Explainer · {{ app.chapters|length }} chapters</span>
+    </button>
+    {% else %}
+    <a href="{{ app.html_path }}" class="relative aspect-video flex items-center justify-center bg-gradient-to-br from-slate-800 to-ink">
+      <span class="font-display text-6xl text-slate-700">{{ '◎' if app.kind == 'Agent-based' else '∿' }}</span>
+      <span class="absolute left-3 bottom-3 font-mono text-[11px] text-slate-500">Explainer coming soon</span>
+    </a>
+    {% endif %}
+    <div class="flex flex-col flex-1 p-5">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">{{ app.display_name }}</span>
+        <span class="ml-auto text-[11px] px-2 py-0.5 rounded-full border {{ 'border-sky-700 text-sky-300' if app.kind == 'Agent-based' else 'border-amber/50 text-amber' }}">{{ app.kind }}</span>
+      </div>
+      <h2 class="font-display text-xl font-semibold text-white leading-snug">{{ app.title or app.display_name }}</h2>
+      {% if app.blurb %}<p class="mt-2 text-sm text-slate-400 leading-relaxed">{{ app.blurb }}</p>{% endif %}
+      <div class="mt-auto pt-5 flex items-center gap-3">
+        {% if app.scenarios %}<span class="text-xs text-slate-500">{{ app.scenarios }} verified scenarios</span>{% endif %}
+        <a href="{{ app.html_path }}" class="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-white/5 hover:bg-amber hover:text-ink border border-line hover:border-amber px-3.5 py-2 text-sm font-medium text-white transition">Open model <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+{% endmacro %}
+  <div class="grid-bg min-h-screen">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10">
+
+    <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+      <div>
+        <div class="font-mono text-xs tracking-[.25em] uppercase text-amber mb-3">🪿 Goose Hollow · Macro Models</div>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-white leading-tight">Models you can argue with.</h1>
+        <p class="mt-3 max-w-2xl text-slate-400 text-lg">System dynamics and agent-based models of live macro questions.
+          Watch the short explainer, then open the model and move the sliders yourself. Everything runs in your browser.</p>
+      </div>
+      {% if apps %}
+      <div class="flex gap-2 flex-wrap" id="filters">
+        <button class="chip px-3 py-1.5 rounded-full border border-line text-sm text-slate-300" aria-pressed="true" data-kind="all">All · {{ apps|length }}</button>
+        <button class="chip px-3 py-1.5 rounded-full border border-line text-sm text-slate-300" aria-pressed="false" data-kind="System dynamics">System dynamics</button>
+        <button class="chip px-3 py-1.5 rounded-full border border-line text-sm text-slate-300" aria-pressed="false" data-kind="Agent-based">Agent-based</button>
+      </div>
+      {% endif %}
     </header>
 
     <main>
-      {% if notebooks %}
-      <h2 class="text-xl font-bold text-center my-4">Notebooks</h2>
-      <p class="text-center mb-4">Interactive notebooks in edit mode - you can modify and experiment with the code</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {% for notebook in notebooks %}
-        <!-- {{ notebook.display_name }} Notebook -->
-        <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden">
-          <div class="bg-gray-200 p-3 font-semibold">{{ notebook.display_name }}</div>
-          <div class="p-4">
-            <a href="{{ notebook.html_path }}" class="inline-block bg-blue-500 hover:bg-blue-600 text-white py-1 px-3 rounded transition-colors">Open Notebook</a>
-          </div>
-        </div>
-        {% endfor %}
+      {% if apps %}
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="models">
+        {% for app in apps|selectattr('video') %}{{ model_card(app) }}{% endfor %}
+        {% for app in apps|rejectattr('video') %}{{ model_card(app) }}{% endfor %}
       </div>
       {% endif %}
 
-      {% if apps %}
-      <h2 class="text-xl font-bold text-center my-4">Apps</h2>
-      <p class="text-center mb-4">Adjust parameters with sliders and see how the model responds in real time</p>
+      {% if notebooks %}
+      <h2 class="font-display text-2xl font-semibold text-white mt-16 mb-4">Notebooks</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {% for app in apps %}
-        <!-- {{ app.display_name }} App -->
-        <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden">
-          <div class="bg-gray-100 p-3 font-semibold">{{ app.display_name }}</div>
-          <div class="p-4">
-            <a href="{{ app.html_path }}" class="inline-block bg-amber-500 hover:bg-amber-600 text-white py-1 px-3 rounded transition-colors">Open App</a>
-          </div>
-        </div>
+        {% for notebook in notebooks %}
+        <a href="{{ notebook.html_path }}" class="card block rounded-xl border border-line bg-panel/80 p-4">
+          <div class="font-medium text-white">{{ notebook.display_name }}</div>
+          <div class="text-xs text-slate-500 mt-1">Editable notebook →</div>
+        </a>
         {% endfor %}
       </div>
       {% endif %}
     </main>
 
-    <footer class="mt-10 pt-6 border-t border-gray-200 text-center text-sm text-gray-600">
+    <footer class="mt-16 pt-6 border-t border-line text-sm text-slate-500 flex justify-between gap-4">
+      <span>Models are simplified on purpose; each one lists its assumptions and limitations.</span>
+      <a href="https://www.goosehollowcapital.com" class="hover:text-amber shrink-0">goosehollowcapital.com</a>
     </footer>
   </div>
+  </div>
+
+  <dialog id="player" class="backdrop:bg-black/80 bg-transparent p-0 w-[min(1200px,95vw)] text-slate-200">
+    <div class="rounded-2xl overflow-hidden border border-line bg-panel">
+      <div class="flex items-center gap-3 px-5 py-3 border-b border-line">
+        <h3 id="p-title" class="font-display text-lg font-semibold text-white truncate"></h3>
+        <a id="p-open" class="ml-auto shrink-0 rounded-lg bg-amber text-ink px-3.5 py-1.5 text-sm font-semibold">Open model →</a>
+        <button id="p-close" class="shrink-0 w-8 h-8 rounded-lg hover:bg-white/10 text-xl leading-none" aria-label="Close">×</button>
+      </div>
+      <div class="grid md:grid-cols-[1fr_260px]">
+        <video id="p-video" controls class="w-full bg-black aspect-video"></video>
+        <ol id="p-chapters" class="max-h-[60vh] overflow-y-auto p-2 text-sm border-l border-line"></ol>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const dlg = document.getElementById('player'), vid = document.getElementById('p-video'), list = document.getElementById('p-chapters');
+    const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let chapters = [];
+    document.querySelectorAll('[data-video]').forEach(btn => btn.addEventListener('click', () => {
+      document.getElementById('p-title').textContent = btn.dataset.title;
+      document.getElementById('p-open').href = btn.dataset.href;
+      chapters = JSON.parse(btn.dataset.chapters || '[]');
+      vid.innerHTML = '';
+      vid.src = btn.dataset.video;
+      const track = document.createElement('track');
+      Object.assign(track, { kind: 'captions', src: btn.dataset.video.replace(/\.mp4$/, '.vtt'), srclang: 'en', label: 'English' });
+      vid.appendChild(track);
+      list.innerHTML = chapters.map((c, i) =>
+        `<li><button class="chap w-full text-left px-3 py-2 rounded-lg hover:bg-white/5 flex gap-3" data-i="${i}">
+           <span class="font-mono text-xs text-slate-500 pt-0.5">${fmt(c.start)}</span><span>${esc(c.name)}</span></button></li>`).join('');
+      list.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { vid.currentTime = chapters[b.dataset.i].start; vid.play(); }));
+      dlg.showModal(); vid.play();
+    }));
+    vid.addEventListener('timeupdate', () => {
+      let on = -1; chapters.forEach((c, i) => { if (vid.currentTime >= c.start) on = i; });
+      list.querySelectorAll('button').forEach((b, i) => b.dataset.on = i === on ? '1' : '0');
+    });
+    const close = () => { vid.pause(); dlg.close(); };
+    document.getElementById('p-close').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', () => vid.pause());
+    document.querySelectorAll('#filters .chip').forEach(chip => chip.addEventListener('click', () => {
+      document.querySelectorAll('#filters .chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+      document.querySelectorAll('#models article').forEach(a =>
+        a.style.display = chip.dataset.kind === 'all' || a.dataset.kind === chip.dataset.kind ? '' : 'none');
+    }));
+  </script>
 </body>
 </html>

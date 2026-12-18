@@ -1,0 +1,118 @@
+{
+ "title": "How fast do AI agents displace SaaS revenue?",
+ "motivation": "AI coding and work agents can bypass the seat-based, UI-driven software that enterprises pay for today. This model asks **how fast traditional SaaS revenue erodes** as agents get more capable and more widely adopted, and how much the speed depends on compute supply, on how capable agents must be before people switch, and on how sticky incumbents are.\n\nFour stocks interact: agent **task horizon** (hours of work an agent can do on its own), **agent users**, **SaaS revenue** and **GPU compute**. Adoption follows a Bass curve that is gated by capability readiness and by compute availability. AI revenue is reinvested in compute, and more compute speeds up capability growth.",
+ "assumptions": [
+  "**Start (year 0):** 50M agent users out of a 500M knowledge-worker market, a 1-hour task horizon, $300B of SaaS revenue, $10B of AI agent revenue ($200 per user per year) and 100 units of GPU compute.",
+  "**Capability** grows at 1.2/yr times compute relative to its starting level. It has no ceiling, so the task horizon grows exponentially for the whole run.",
+  "**Capability readiness** is horizon / (horizon + 4 hours), so it is 0.5 when agents can do 4-hour tasks.",
+  "**Adoption** is Bass diffusion (innovation 0.01/yr, imitation 0.25/yr) on the remaining market, multiplied by capability readiness and compute availability.",
+  "**Compute** grows from 10 units/yr of base capex plus 50% of AI revenue at $0.5B per unit, and depreciates at 15%/yr. Each million users needs 0.5 units.",
+  "**SaaS revenue** falls at 8%/yr times adoption share times readiness. Nothing replaces it.",
+  "Euler integration with a 0.25-year step over 20 years."
+ ],
+ "results": "1. **SaaS revenue erodes slowly, then steadily.** It is still **$288B** at year 5 and **$256B** at year 10, and ends at **$156B** at year 20 (−48%). Agent users grow from 50M to **403M**, and AI revenue from $10B to **$81B**.\n2. **SaaS revenue halves around year 20.6.** It reaches $146B at year 21 (extend the run to 25 years to see it). It does not halve within the default 20-year window.\n3. **The capability gate opens early and then stops mattering.** The task horizon passes 4 hours at about **year 1.3** (3.8 hours at 1.25, 5.0 at 1.5), not year 2-3. It then grows without limit, to about 3.6×10¹⁷ hours by year 20.\n4. **Compute constraints slow adoption the most.** With base compute growth 3, reinvestment 30% and 1.0 unit per user, compute availability falls to **0.39** (baseline low: 0.67). Users end at **270M** and SaaS revenue at **$191B**.\n5. **Rapid disruption compresses the timeline by about 8 years.** With capability growth 2.0, imitation 0.4 and displacement 0.15, SaaS revenue falls below half between years 12 ($158B) and 14 ($124B), and ends at **$54B**. Users end at 482M.\n6. **Sticky incumbents keep most of the revenue.** With displacement 0.03, a 10-hour capability threshold and innovation 0.005, SaaS revenue ends at **$242B**, even though users still reach 377M.\n7. **The capability threshold barely matters.** At 16 hours, SaaS ends at $167B; at 1 hour, $148B; baseline $156B. Readiness at year 1.5 swings from 0.24 to 0.83, but exponential capability growth soon closes the gap. Removing base compute growth entirely also changes little ($164B).\n\n*Note:* the Analysis tab places the capability inflection at year 2-3. In the model the 4-hour threshold is crossed at about year 1.3. The tab's 'Rapid Disruption compresses the timeline by 5+ years' holds: the halving date moves from about year 20.6 to about year 12.5.",
+ "limitations": [
+  "The task horizon has no ceiling, so capability readiness goes to 1 within a few years and the capability gate stops binding. That is a modelling choice, not a forecast.",
+  "SaaS revenue only falls. Incumbents cannot respond by building agents, cutting prices or bundling.",
+  "AI revenue per user is fixed at $200/yr, and AI revenue is not tied to the SaaS revenue it displaces.",
+  "Parameters are illustrative, anchored loosely on METR task-horizon and developer-survey figures, not estimated."
+ ],
+ "metric_labels": {
+  "results.saas_revenue": "SaaS revenue at end of run ($B/yr)",
+  "results.saas_revenue@5": "SaaS revenue at year 5 ($B/yr)",
+  "results.saas_revenue@10": "SaaS revenue at year 10 ($B/yr)",
+  "results.saas_revenue@12": "SaaS revenue at year 12 ($B/yr)",
+  "results.saas_revenue@14": "SaaS revenue at year 14 ($B/yr)",
+  "results.saas_revenue@20": "SaaS revenue at year 20 ($B/yr)",
+  "results.saas_revenue@21": "SaaS revenue at year 21 ($B/yr)",
+  "results.agent_users": "agent users at end of run (million)",
+  "results.ai_revenue": "AI agent revenue at end of run ($B/yr)",
+  "results.task_horizon@1.25": "task horizon at year 1.25 (hours)",
+  "results.task_horizon@1.5": "task horizon at year 1.5 (hours)",
+  "results.capability_readiness@1.5": "capability readiness at year 1.5",
+  "results.compute_availability:min": "lowest compute availability",
+  "results.gpu_compute": "GPU compute at end of run (units)"
+ },
+ "recipes": [
+  {
+   "name": "Baseline: current trajectory",
+   "settings": {},
+   "expect": "SaaS revenue falls from $300B to about $156B by year 20 while agent users grow to about 403M. The 4-hour threshold is crossed between years 1.25 and 1.5.",
+   "check": {
+    "results.saas_revenue": [154.0, 158.5],
+    "results.saas_revenue@10": [253.0, 259.0],
+    "results.agent_users": [397.0, 409.0],
+    "results.task_horizon@1.25": [3.75, 3.9],
+    "results.task_horizon@1.5": [4.95, 5.12]
+   },
+   "observe": ["results.saas_revenue@5", "results.ai_revenue", "results.compute_availability:min"],
+   "plot": ["results.saas_revenue", "results.agent_users", "results.ai_revenue"]
+  },
+  {
+   "name": "When does SaaS revenue halve? (run 25 years)",
+   "settings": {"final_time": 25},
+   "expect": "SaaS revenue is $156B at year 20 and $146B at year 21, so it halves at about year 20.6.",
+   "check": {
+    "results.saas_revenue@20": [154.0, 158.5],
+    "results.saas_revenue@21": [144.0, 148.5]
+   },
+   "plot": ["results.saas_revenue"]
+  },
+  {
+   "name": "Compute constrained",
+   "settings": {"base_compute_growth": 3, "reinvestment_fraction": 0.3, "compute_per_user": 1.0},
+   "expect": "Compute availability drops to 0.39, users end at about 270M and SaaS revenue holds at about $191B.",
+   "check": {
+    "results.compute_availability:min": [0.385, 0.397],
+    "results.agent_users": [265.0, 275.0],
+    "results.saas_revenue": [188.0, 194.5]
+   },
+   "observe": ["results.gpu_compute", "results.ai_revenue"],
+   "plot": ["results.saas_revenue", "results.agent_users", "results.compute_availability"]
+  },
+  {
+   "name": "Rapid disruption",
+   "settings": {"base_capability_growth": 2.0, "imitation_rate": 0.4, "displacement_rate": 0.15},
+   "expect": "SaaS revenue is $158B at year 12 and $124B at year 14, so it halves about 8 years earlier than baseline. It ends at about $54B.",
+   "check": {
+    "results.saas_revenue@12": [155.0, 160.0],
+    "results.saas_revenue@14": [122.0, 127.0],
+    "results.saas_revenue": [53.0, 55.5]
+   },
+   "observe": ["results.agent_users"],
+   "plot": ["results.saas_revenue", "results.agent_users"]
+  },
+  {
+   "name": "SaaS resilience",
+   "settings": {"displacement_rate": 0.03, "capability_threshold": 10, "innovation_rate": 0.005},
+   "expect": "Agent users still reach about 377M, but SaaS revenue ends at about $242B.",
+   "check": {
+    "results.saas_revenue": [239.0, 245.5],
+    "results.agent_users": [371.0, 383.0]
+   },
+   "plot": ["results.saas_revenue", "results.agent_users"]
+  },
+  {
+   "name": "High capability threshold (16 hours)",
+   "settings": {"capability_threshold": 16},
+   "expect": "Readiness at year 1.5 is only 0.24 (baseline 0.56), but SaaS revenue still ends at about $167B, close to baseline.",
+   "check": {
+    "results.capability_readiness@1.5": [0.235, 0.244],
+    "results.saas_revenue": [164.5, 169.5]
+   },
+   "observe": ["results.agent_users"],
+   "plot": ["results.saas_revenue", "results.capability_readiness"]
+  },
+  {
+   "name": "No base compute capex (flywheel only)",
+   "settings": {"base_compute_growth": 0},
+   "expect": "With compute funded only by reinvested AI revenue, SaaS revenue ends at about $164B and users at about 380M: a small change from baseline.",
+   "check": {
+    "results.saas_revenue": [161.5, 166.5],
+    "results.agent_users": [374.0, 386.0]
+   },
+   "observe": ["results.gpu_compute", "results.compute_availability:min"],
+   "plot": ["results.saas_revenue", "results.gpu_compute"]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "card": 2768,
+  "abstractABM": {
+    "model_class": "SchellingSegregationModel",
+    "description": "Partisan residential sorting: do household-level moving preferences aggregate into the county-level electoral shifts the 'Virginiafication vs Floridification' framework describes?",
+    "parameters": {
+      "width": 40,
+      "height": 40,
+      "density": 0.9,
+      "minority_pct": 0.45,
+      "similarity_threshold": 0.35
+    },
+    "simulation": {
+      "seed": 42,
+      "steps": 80
+    },
+    "labels": {
+      "params": {
+        "width": "grid width (precincts)",
+        "height": "grid height (precincts)",
+        "density": "share of precincts occupied",
+        "minority_pct": "minority-party share of households",
+        "similarity_threshold": "co-partisan neighbours needed to stay put",
+        "steps": "steps (migration periods)"
+      },
+      "states": {
+        "content": "stays put",
+        "discontent": "relocates"
+      },
+      "metrics": {
+        "segregation_index": "partisan sorting index (mean co-partisan neighbour share)",
+        "happy_fraction": "share content with their precinct",
+        "mean_segregation_index": "mean sorting index over the run",
+        "final_segregation_index": "final sorting index",
+        "final_happy_fraction": "final share content"
+      }
+    },
+    "model_type": "step_based",
+    "model_name": "electoral_sorting_schelling"
+  },
+  "analysis_markdown": "# Origin\n\n**Channel:** Odd Lots / \ud83d\uddf3elections\n**Model type:** ABM \u2014 Schelling segregation (The Model Thinker, ch. 15/19)\n**Structural question:** Does a mild household-level preference for co-partisan\nneighbours aggregate into the county-level partisan sorting that migration-based\nelectoral forecasts assume \u2014 and how fast?\n\n**Original question:**\n> How does the \"Virginiafication vs. Floridification\" demographic framework hold\n> up quantitatively \u2014 do migration patterns in Texas, Georgia, and Ohio actually\n> predict electoral shifts, and on what timeline?\n\n## Core mechanism\n\nEach household checks the share of its occupied neighbours that share its party.\nBelow `similarity_threshold` it is discontent and relocates to a random empty\nprecinct; at or above it, it stays. Movement is the only channel \u2014 nobody\nchanges party, and no external force pushes anyone anywhere.\n\n## Reading the trajectory\n\nThe result that matters is the **gap between the threshold and the outcome**.\nSet `similarity_threshold` to 0.35 \u2014 households are content in a precinct where\nthey are a 35% minority \u2014 and the sorting index still settles far above 0.35.\nSorting emerges that no household preferred.\n\nThat is the caution the migration framework needs: observed county-level sorting\nis *not* evidence of strong partisan preference, because weak preference produces\nit too. Watch how many steps it takes to plateau \u2014 that plateau is the timeline\nthe question asks about, and it is short. Then raise `density` toward 1.0: with\nfew empty precincts to move to, sorting stalls regardless of preference. Housing\nsupply, not preference, becomes the binding constraint.\n"
+}

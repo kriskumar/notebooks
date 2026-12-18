@@ -1,0 +1,165 @@
+{
+ "title": "Car-sharing: advertising or word of mouth?",
+ "motivation": "Car-share operators such as Communauto and Free2Move win households in two ways: **independent signup** bought with advertising and introductory pricing, and **imitation**, where households give up a car after seeing neighbours do it. Which channel dominates decides whether a city-level rollout is worth subsidising and when any effect on car ownership and transit ridership should show up in the data.\n\nThis notebook is a Bass diffusion model (*The Model Thinker*, ch. 11) of 2,000 households. Each month a car-owning household signs up with probability `p + q × (current penetration)`. `p` is what a marketing budget buys directly; `q` is social proof, and it compounds as penetration grows.",
+ "assumptions": [
+  "**2,000 households**, all car-owning at month 0. Mixing is global: every household sees the same city-wide penetration rate, with no neighbourhoods or networks.",
+  "**p = 0.012** per month (independent signup) and **q = 0.42** (word of mouth), so q/p = 35: adoption is overwhelmingly social.",
+  "**Signup is permanent.** There is no churn and no return to car ownership, so every run with p > 0 eventually reaches 100%. The path is an optimistic ceiling, not a forecast.",
+  "One step is one month. Penetration is measured once at the start of each month and every remaining household draws against it.",
+  "The model tracks signups only. It contains no car-ownership or transit-ridership variable; those effects are inferred from penetration.",
+  "Runs are seeded (seed 42), so each setting gives the same path every time."
+ ],
+ "results": "1. **Adoption is fast once it starts.** Penetration is **4.5% at month 3**, **17% at month 6** and **74% at month 12**. Signups peak in **month 10**, and penetration is effectively 100% by month 24. The continuous-time Bass formula `ln(q/p)/(p+q)` gives month 8.2; the monthly discrete steps land two months later.\n2. **More advertising pulls the peak forward but cannot change the destination.** Raising p from 0.012 to 0.02 moves the peak from month 10 to **month 8** and lifts month-12 penetration to **86%**. At p = 0.05 the peak is **month 6** and month-12 penetration is **98%**. Final penetration is 100% in every case.\n3. **Weak word of mouth is what slows a rollout.** Cut q from 0.42 to 0.1 and month-12 penetration falls to **22%**, the peak arrives in **month 20**, and penetration is still only **86%** at month 36. It still reaches 99.9% by month 80.\n4. **Advertising alone gets there slowly.** With q = 0, penetration is **14% at month 12** and **63%** at month 80.\n\n*Note:* the Analysis tab says the first year \"looks like failure\" with penetration \"in low single digits\". That only holds for the first three months at the default settings; by month 12 penetration is 74%. It also says raising q moves final penetration. Because signup is permanent, final penetration is 100% for any q at 80 months; q changes the timing, not the end point.",
+ "limitations": [
+  "No churn: households never return to owning a car, so saturation at 100% is built in.",
+  "With q = 0.42 per month, diffusion completes in about two years. Published Bass estimates are usually annual (q around 0.3 to 0.4 per year), so this monthly calibration is aggressive.",
+  "Global mixing ignores density and neighbourhood structure, which is where a real operator's q comes from.",
+  "No market cap: every household is assumed to be a potential customer, including those for whom car-sharing cannot replace a car.",
+  "The p slider moves in steps of 0.01, so the 0.012 default cannot be restored by dragging; reload the notebook to return to it."
+ ],
+ "output": "out",
+ "metric_labels": {
+  "out.time_series.adoption_rate@3": "penetration at month 3",
+  "out.time_series.adoption_rate@6": "penetration at month 6",
+  "out.time_series.adoption_rate@12": "penetration at month 12",
+  "out.time_series.adoption_rate@24": "penetration at month 24",
+  "out.time_series.adoption_rate@36": "penetration at month 36",
+  "out.summary.peak_adoption_step": "month of peak signups",
+  "out.summary.saturation_rate": "final penetration",
+  "out.summary.total_adopters": "households signed up by the end",
+  "out.time_series.adoption_rate": "car-share penetration",
+  "out.time_series.adopters": "car-share households"
+ },
+ "recipes": [
+  {
+   "name": "Baseline: q/p = 35",
+   "settings": {},
+   "expect": "Penetration is 4.5% at month 3, 74% at month 12, and essentially 100% by month 24. Signups peak in month 10.",
+   "check": {
+    "out.time_series.adoption_rate@3": [
+     0.04,
+     0.05
+    ],
+    "out.time_series.adoption_rate@12": [
+     0.73,
+     0.75
+    ],
+    "out.summary.peak_adoption_step": [
+     9.5,
+     10.5
+    ],
+    "out.summary.saturation_rate": [
+     0.999,
+     1.0
+    ]
+   },
+   "observe": [
+    "out.time_series.adoption_rate@6",
+    "out.time_series.adoption_rate@24"
+   ],
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "More advertising (p = 0.02)",
+   "settings": {
+    "p_sl": 0.02
+   },
+   "expect": "The peak moves forward from month 10 to month 8 and month-12 penetration rises to about 86%. The end point is still 100%.",
+   "check": {
+    "out.summary.peak_adoption_step": [
+     7.5,
+     8.5
+    ],
+    "out.time_series.adoption_rate@12": [
+     0.85,
+     0.87
+    ],
+    "out.summary.saturation_rate": [
+     0.999,
+     1.0
+    ]
+   },
+   "observe": [
+    "out.time_series.adoption_rate@6"
+   ],
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "Heavy advertising (p = 0.05)",
+   "settings": {
+    "p_sl": 0.05
+   },
+   "expect": "Peak signups in month 6. Penetration is about 56% at month 6 and 98% at month 12.",
+   "check": {
+    "out.summary.peak_adoption_step": [
+     5.5,
+     6.5
+    ],
+    "out.time_series.adoption_rate@6": [
+     0.55,
+     0.57
+    ],
+    "out.time_series.adoption_rate@12": [
+     0.97,
+     0.99
+    ]
+   },
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "Weak word of mouth (q = 0.1)",
+   "settings": {
+    "q_sl": 0.1
+   },
+   "expect": "The rollout drags: penetration is about 22% at month 12, the peak slips to month 20, and penetration is still only about 86% at month 36. It reaches 99.9% by month 80.",
+   "check": {
+    "out.summary.peak_adoption_step": [
+     19.5,
+     20.5
+    ],
+    "out.time_series.adoption_rate@36": [
+     0.85,
+     0.87
+    ],
+    "out.summary.saturation_rate": [
+     0.995,
+     1.0
+    ],
+    "out.time_series.adoption_rate@12": [
+     0.21,
+     0.23
+    ]
+   },
+   "observe": [],
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "Advertising only (q = 0)",
+   "settings": {
+    "q_sl": 0.0
+   },
+   "expect": "No S-curve, just a slow climb: about 14% at month 12 and 63% at month 80.",
+   "check": {
+    "out.time_series.adoption_rate@12": [
+     0.13,
+     0.15
+    ],
+    "out.summary.saturation_rate": [
+     0.62,
+     0.65
+    ]
+   },
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  }
+ ]
+}

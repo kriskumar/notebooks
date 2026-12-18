@@ -1,0 +1,44 @@
+{
+  "card": 2960,
+  "abstractABM": {
+    "model_class": "NetworkContagionModel",
+    "description": "Default-cascade contagion across mortgage-holding households under a rate shock, comparing fixed- and variable-rate regimes.",
+    "parameters": {
+      "n_agents": 800,
+      "avg_degree": 8,
+      "beta": 0.18,
+      "gamma": 0.06,
+      "initial_infected": 8
+    },
+    "simulation": {
+      "seed": 42,
+      "steps": 120
+    },
+    "labels": {
+      "params": {
+        "n_agents": "households",
+        "avg_degree": "average financial links per household",
+        "beta": "variable-rate prevalence (stress transmission)",
+        "gamma": "cure rate (refi / forbearance)",
+        "initial_infected": "initially stressed households",
+        "steps": "steps (months into the rate cycle)"
+      },
+      "states": {
+        "S": "current (no stress)",
+        "I": "in payment stress / default",
+        "R": "cured"
+      },
+      "metrics": {
+        "susceptible": "current (no stress)",
+        "infected": "in payment stress / default",
+        "recovered": "cured",
+        "peak_infected": "peak households in stress",
+        "total_recovered": "total households cured",
+        "attack_rate": "share of households ever stressed"
+      }
+    },
+    "model_type": "step_based",
+    "model_name": "mortgage_rate_shock_contagion"
+  },
+  "analysis_markdown": "# Origin\n\n**Channel:** Odd Lots / \ud83c\udfd8real-estate\n**Model type:** ABM \u2014 SIR contagion on a scale-free network (The Model Thinker, ch. 19)\n**Structural question:** A fixed-rate system does not remove rate risk, it changes\nthe *transmission rate* of payment stress between linked households. Does that\nalter the peak, the total, or only the timing of a housing stress episode?\n\n**Original question:**\n> How do fixed-rate mortgage systems compare to variable-rate systems in terms of\n> housing market stability during interest rate cycles?\n\n## Core mechanism\n\nHouseholds sit on a Barab\u00e1si\u2013Albert scale-free network \u2014 a few hubs with many\nlinks, most with few. A stressed household transmits to each current neighbour\nwith probability `beta` per step; a stressed household cures with probability\n`gamma`. `beta` is the regime variable: under variable rates, a rate rise hits\nevery linked household at once, so effective transmission is high. Under fixed\nrates it only reaches households at reset or refinancing, so `beta` is low.\n\n## Reading the trajectory\n\n`beta/gamma` is the reproduction number of the cascade \u2014 3.0 at these settings.\nRead three things, in order:\n\n1. **Does it clear R\u2080 = 1?** Below it there is no cascade at all, only the seeds\n   burning out. Fixed-rate systems work by pushing `beta` under this line, not by\n   making anyone individually safer.\n2. **Peak vs total.** Halving `beta` cuts the *peak* far more than the *attack\n   rate*. A fixed-rate regime that still clears R\u2080 = 1 mostly buys a flatter,\n   longer episode \u2014 the same households end up stressed, spread over more months.\n   That extra time is what makes forbearance policy feasible, and it is the real\n   argument for the regime.\n3. **`gamma` is policy.** Refi access and forbearance raise the cure rate and are\n   the fastest way under R\u2080 = 1 when `beta` is already fixed by the mortgage\n   regime you have.\n\nThe hub structure is why: raising `avg_degree` toward a well-mixed population\nremoves the shelter that sparsely-linked households get, and the attack rate\njumps for an unchanged `beta`.\n"
+}

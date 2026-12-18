@@ -1,0 +1,38 @@
+{
+  "card": 2976,
+  "abstractABM": {
+    "model_class": "BassAdoptionModel",
+    "description": "Household adoption of car-sharing as a substitute for private car ownership in a North American city.",
+    "parameters": {
+      "n_agents": 2000,
+      "p": 0.012,
+      "q": 0.42
+    },
+    "simulation": {
+      "seed": 42,
+      "steps": 80
+    },
+    "labels": {
+      "params": {
+        "n_agents": "households in the service area",
+        "p": "p \u2014 independent signup (advertising, price)",
+        "q": "q \u2014 word-of-mouth from signed-up neighbours",
+        "steps": "steps (months)"
+      },
+      "states": {
+        "potential": "car-owning household",
+        "adopter": "car-share household"
+      },
+      "metrics": {
+        "adopters": "car-share households",
+        "adoption_rate": "car-share penetration",
+        "peak_adoption_step": "month of peak signups",
+        "saturation_rate": "final penetration",
+        "total_adopters": "total households adopted"
+      }
+    },
+    "model_type": "step_based",
+    "model_name": "carshare_ownership_bass_diffusion"
+  },
+  "analysis_markdown": "# Origin\n\n**Channel:** Odd Lots / \ud83d\ude8btransportation\n**Model type:** ABM \u2014 Bass diffusion (The Model Thinker, ch. 11)\n**Structural question:** Car-share penetration is driven by advertising and price\n(independent signup) and by seeing neighbours give up a car (imitation). Which\nchannel dominates decides whether a city-level rollout is worth subsidising and\nwhen the effect on transit ridership actually shows up.\n\n**Original question:**\n> How do car-sharing services (Communauto, Free2Move) affect household car\n> ownership decisions and transit ridership in North American cities?\n\n## Core mechanism\n\nEach month a car-owning household signs up with probability\n`p + q * (current penetration)`. `p` is what a marketing budget buys directly;\n`q` is social proof, and it compounds. Signup is absorbing here \u2014 the model\ndeliberately assumes no churn, so the trajectory is the optimistic ceiling on\nthe ownership effect, not a forecast of it.\n\n## Reading the trajectory\n\n`q/p = 35`: adoption is overwhelmingly social. That has a hard operational\nconsequence \u2014 the first year looks like failure. Penetration is still in low\nsingle digits while the imitation term has nothing to work with, and peak\nsignups do not arrive until around month `ln(q/p) / (p+q)`.\n\nA programme evaluated at 12 months on ownership or ridership data will read as a\nflop even on a trajectory that ends near saturation. Raising `p` (subsidised\nfirst year, heavier advertising) pulls the peak forward but barely moves the\nfinal penetration; raising `q` \u2014 density, visible on-street presence, referral\nschemes \u2014 moves both. If ridership is the goal, the density that raises `q` is\nthe lever, not the ad spend that raises `p`.\n"
+}

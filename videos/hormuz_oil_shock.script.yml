@@ -1,0 +1,51 @@
+# Narration for the Hormuz Oil Shock explainer video (model-video skill).
+# Scenario keys must match recipe names in guides/hormuz_oil_shock.json; the recipe
+# name is spoken first, then this line (default: the recipe's `expect` text).
+tagline: A system dynamics model of a Strait of Hormuz closure, and the three stabilisers that cap the price.
+intro: >-
+  About twenty million barrels a day normally pass through the Strait of Hormuz.
+  Sell-side forecasts of a hundred and fifty to two hundred dollars assume those barrels are simply lost.
+  This model asks how far three stabilisers bring the price back down:
+  pipelines that bypass the strait, strategic reserve releases, and demand destruction.
+assumptions:
+  - Disruption ramps to 86% of the 20 mb/d flow within about five days
+  - Saudi and UAE bypass pipelines build towards 5 mb/d over roughly four months
+  - Strategic reserves cover a quarter of the gap, capped at 4 mb/d
+  - Demand falls by 0.1 mb/d for every dollar above $80
+  - Price chases a target set by the net supply gap, with a two-week lag
+assumptions_say: >-
+  The key assumptions. The disruption ramps to eighty six percent of flows within about five days.
+  Bypass pipelines build slowly, over roughly four months. Strategic reserves cover a quarter of the gap.
+  Demand falls as the price climbs above eighty dollars. And the price chases a target set by
+  the remaining supply gap, with about a two week lag.
+scenarios:
+  "Baseline: 86% closure, first 100 days": >-
+    With the default settings, oil climbs from seventy two dollars to about eighty five in the first week,
+    a hundred and three by day fourteen, and peaks near a hundred and twenty.
+  "Extended closure: one year": >-
+    Run the closure for a full year and the price eases back towards a hundred and eleven dollars,
+    as pipelines, reserves and lost demand together offset more than half of the missing barrels.
+  "No stabilisers (no pipelines, SPR or demand response)": >-
+    Switch off all three stabilisers and the whole seventeen million barrels a day is lost.
+    The price settles near a hundred and sixty seven dollars, which is where the bearish forecasts sit.
+  "No SPR release": >-
+    Without strategic reserve releases, the peak is about ten dollars higher, at roughly a hundred and thirty one.
+  "Panic pricing (price sensitivity 16)": >-
+    Double the price sensitivity for a nineteen seventy three style panic, and the peak reaches about
+    a hundred and forty seven dollars, still above a hundred and thirty after a year.
+  "Full Saudi pipeline (7 mb/d bypass)": >-
+    A larger seven million barrel bypass barely moves the peak, because pipelines ramp slowly,
+    but it pulls the one year price down to about a hundred and five.
+  "The Analysis tab's ceasefire setting (max disruption 0)": >-
+    Set the maximum disruption to zero and there is no shock at all; the price stays at seventy two dollars.
+    Note that this removes the disruption from day zero rather than modelling a ceasefire partway through.
+limitations:
+  - One global price, with no Brent-Dubai spread, freight or insurance costs
+  - No ceasefire or reopening mechanism
+  - Strategic reserves never run out
+  - Demand destruction is linear and immediate
+  - No OPEC spare-capacity response outside the Gulf
+outro: >-
+  The model leaves out a few things. It uses a single global price, has no reopening mechanism,
+  and lets strategic reserves release indefinitely. Open the model yourself to try your own scenarios.
+link: notebooks.quantie.com/apps/hormuz_oil_shock.html

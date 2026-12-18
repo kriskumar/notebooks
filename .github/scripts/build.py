@@ -20,7 +20,9 @@ The exported files will be placed in the specified output directory (default: _s
 # ]
 # ///
 
+import json
 import re
+import shutil
 import subprocess
 from typing import List, Union
 from pathlib import Path
@@ -185,6 +187,46 @@ def _generate_index(output_dir: Path, template_file: Path, notebooks_data: List[
         logger.error(f"Error rendering template: {e}")
 
 
+def _model_meta(app: Path, guides_dir: Path, videos_dir: Path) -> dict:
+    """Landing-page card data for one model: kind, guide headline/blurb, scenario count, video."""
+    head = app.read_text()[:600]
+    kind = "Agent-based" if "ABM" in head or "agent-based" in head.lower() else "System dynamics"
+    guide_path = guides_dir / f"{app.stem}.json"
+    guide = json.loads(guide_path.read_text()) if guide_path.exists() else {}
+    blurb = None
+    if guide.get("motivation"):
+        para = re.sub(r"[*_`]", "", guide["motivation"].split("\n\n")[0]).strip()
+        sentences = re.split(r"(?<=[.!?])\s+", para)
+        blurb = ""
+        for sent in sentences:
+            if blurb and len(blurb) + len(sent) > 240:
+                break
+            blurb = f"{blurb} {sent}".strip()
+    video = videos_dir / f"{app.stem}.mp4"
+    chapters = videos_dir / f"{app.stem}_chapters.json"
+    poster = videos_dir / f"{app.stem}.jpg"
+    return {
+        "kind": kind,
+        "title": guide.get("title"),
+        "blurb": blurb,
+        "scenarios": len(guide.get("recipes", [])),
+        "video": f"videos/{video.name}" if video.exists() else None,
+        "poster": f"videos/{poster.name}" if video.exists() and poster.exists() else None,
+        "chapters": json.loads(chapters.read_text()) if video.exists() and chapters.exists() else [],
+    }
+
+
+def _copy_videos(videos_dir: Path, output_dir: Path) -> None:
+    """Copy explainer videos (mp4, chapters, captions) next to the exported apps."""
+    if not videos_dir.exists():
+        return
+    dest = output_dir / "videos"
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in videos_dir.iterdir():
+        if f.suffix in (".mp4", ".vtt", ".json", ".jpg"):
+            shutil.copy2(f, dest / f.name)
+
+
 def _export(folder: Path, output_dir: Path, as_app: bool=False) -> List[dict]:
     """Export all marimo notebooks in a folder to HTML/WebAssembly format.
 
@@ -219,6 +261,7 @@ def _export(folder: Path, output_dir: Path, as_app: bool=False) -> List[dict]:
         {
             "display_name": (nb.stem.replace("_", " ").title()),
             "html_path": str(nb.with_suffix(".html")),
+            **_model_meta(nb, Path("guides"), Path("videos")),
         }
         for nb in notebooks
         if _export_html_wasm(nb, output_dir, as_app=as_app)
@@ -263,6 +306,8 @@ def main(
 
     # Export apps from the apps/ directory
     apps_data = _export(Path("apps"), output_dir, as_app=True)
+
+    _copy_videos(Path("videos"), output_dir)
 
     # Exit if no notebooks or apps were found
     if not notebooks_data and not apps_data:

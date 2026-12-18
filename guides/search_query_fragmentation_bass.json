@@ -1,0 +1,111 @@
+{
+ "title": "Search fragmentation: when does the ad model break?",
+ "motivation": "If query volume leaves an ad-funded search incumbent for chat assistants and alternative engines, the incumbent does not lose revenue in proportion to lost queries. Below some level of retained volume, auctions thin out and revenue per remaining query falls as well. This model asks **when** volume fragments and **at what point** the ad model breaks.\n\nIt is a Bass diffusion read from the incumbent's side. Each query-stream owner leaves with probability `p + q × f` per quarter, where `f` is the share already gone: `p` is spontaneous defection and `q` is imitation. A separate revenue layer turns retained share into normalised ad revenue and marks the quarter the viability floor is breached.",
+ "assumptions": [
+  "**2,000 query-stream owners**, each one unit of volume, all on the incumbent at the start. No network: everyone sees the same defector share.",
+  "**p = 0.008** per quarter (spontaneous defection) and **q = 0.42** (imitation), so q/p is about 52 and the process is driven mostly by imitation.",
+  "**Defection is permanent.** Nobody returns, so the path is a ceiling on fragmentation, not a forecast.",
+  "**Revenue** equals retained share while retained share is at or above `1 − viability_threshold` (0.5 by default). Below that floor it equals retained share cubed. The cubic is a shape, not a calibration.",
+  "The revenue layer only observes. Changing `viability_threshold` never changes the defection path.",
+  "80 quarters, seed 42, so every run is deterministic."
+ ],
+ "results": "1. **Fragmentation is fast once it starts.** Defection peaks in **quarter 11**. Retained share is 58% at quarter 10, 48% at quarter 11, and about 1% by quarter 20.\n2. **The ad model breaks in the same quarter that defection peaks.** At the default 50% threshold, the break is in **quarter 11**, with retained share at **47.9%** and normalised revenue already at **0.11**. There is no quarter in which volume loss is visible but revenue is still intact.\n3. **A more resilient monetisation model buys only a few quarters.** Raising the threshold to 0.7 moves the break to **quarter 13**; at 0.9 it moves to **quarter 16**. The defection path is unchanged. Revenue at quarter 13 drops from 0.38 to 0.02 as the floor is crossed.\n4. **Imitation sets the timing.** At q = 0.2 the peak moves to quarter 18 and the break to quarter 17. At q = 0.1 they move to quarters 27 and 25.\n5. **Spontaneous defection matters less.** Halving p to 0.004 moves the break from quarter 11 to 13. Raising it to 0.02 brings the break forward to quarter 9.\n6. **Without imitation, fragmentation is slow.** At q = 0, retained share is still 84% at quarter 20 and the break comes only in **quarter 81** (run 240 quarters to see it).\n\n*Note:* the Analysis tab says that pushing `viability_threshold` toward 0.7 moves the break quarter out sharply. In this model it moves by two quarters (11 to 13), because the defection curve is steep around its midpoint. The other figures in the tab (peak and break both in quarter 11, 48% retained, revenue 0.11) reproduce.",
+ "limitations": [
+  "Defection is permanent and volume is uniform, so this is a worst-case ceiling, not a forecast of query share.",
+  "The revenue layer does not feed back. Falling revenue does not change the incumbent's product, pricing or ability to retain users.",
+  "The cubic revenue rule is a stylised shape. Read the break quarter, not the revenue level.",
+  "There is a single pool of alternatives; competition among the alternatives is not modelled."
+ ],
+ "output": "out",
+ "metric_labels": {
+  "out.summary.peak_defection_step": "quarter of peak defection",
+  "out.summary.ad_model_break_step": "quarter the ad model breaks",
+  "out.time_series.incumbent_share@10": "retained query share at quarter 10",
+  "out.time_series.incumbent_share@11": "retained query share at quarter 11",
+  "out.time_series.incumbent_share@20": "retained query share at quarter 20",
+  "out.time_series.ad_revenue@11": "ad revenue at quarter 11 (start 1.0)",
+  "out.time_series.ad_revenue@12": "ad revenue at quarter 12",
+  "out.time_series.ad_revenue@13": "ad revenue at quarter 13",
+  "out.summary.final_incumbent_share": "final retained query share",
+  "out.time_series.incumbent_share": "retained query share",
+  "out.time_series.ad_revenue": "ad revenue (start 1.0)",
+  "out.time_series.defector_share": "share of volume on alternatives"
+ },
+ "recipes": [
+  {
+   "name": "Baseline: imitation-driven defection",
+   "settings": {},
+   "expect": "Defection peaks in quarter 11 and the ad model breaks in the same quarter, with 47.9% of volume retained and revenue at 0.11.",
+   "check": {
+    "out.summary.peak_defection_step": [11, 11],
+    "out.summary.ad_model_break_step": [11, 11],
+    "out.time_series.incumbent_share@11": [0.47, 0.487],
+    "out.time_series.ad_revenue@11": [0.105, 0.115]
+   },
+   "observe": ["out.time_series.incumbent_share@10", "out.time_series.incumbent_share@20"],
+   "plot": ["out.time_series.incumbent_share", "out.time_series.ad_revenue"]
+  },
+  {
+   "name": "More resilient monetisation (threshold 0.7)",
+   "settings": {"viability_threshold_sl": 0.7},
+   "expect": "The break moves only from quarter 11 to 13. Revenue falls from 0.38 in quarter 12 to 0.02 in quarter 13.",
+   "check": {
+    "out.summary.ad_model_break_step": [13, 13],
+    "out.summary.peak_defection_step": [11, 11],
+    "out.time_series.ad_revenue@13": [0.019, 0.024]
+   },
+   "observe": ["out.time_series.ad_revenue@12", "out.time_series.incumbent_share@11"],
+   "plot": ["out.time_series.incumbent_share", "out.time_series.ad_revenue"]
+  },
+  {
+   "name": "Very resilient monetisation (threshold 0.9)",
+   "settings": {"viability_threshold_sl": 0.9},
+   "expect": "Even a model that survives losing 90% of volume breaks in quarter 16.",
+   "check": {"out.summary.ad_model_break_step": [16, 16]},
+   "plot": ["out.time_series.incumbent_share", "out.time_series.ad_revenue"]
+  },
+  {
+   "name": "Weaker network effect for alternatives (q 0.2)",
+   "settings": {"q_sl": 0.2},
+   "expect": "Peak defection moves to quarter 18 and the break to quarter 17. 77% of volume is still retained at quarter 11.",
+   "check": {
+    "out.summary.peak_defection_step": [18, 18],
+    "out.summary.ad_model_break_step": [17, 17],
+    "out.time_series.incumbent_share@11": [0.765, 0.785]
+   },
+   "plot": ["out.time_series.incumbent_share", "out.time_series.ad_revenue"]
+  },
+  {
+   "name": "Slow imitation (q 0.1)",
+   "settings": {"q_sl": 0.1},
+   "expect": "Peak defection in quarter 27 and the break in quarter 25, more than three years later than baseline.",
+   "check": {
+    "out.summary.peak_defection_step": [27, 27],
+    "out.summary.ad_model_break_step": [25, 25]
+   },
+   "observe": ["out.time_series.incumbent_share@20"],
+   "plot": ["out.time_series.incumbent_share", "out.time_series.ad_revenue"]
+  },
+  {
+   "name": "Less spontaneous defection (p 0.004)",
+   "settings": {"p_sl": 0.004},
+   "expect": "Halving p delays the break by only two quarters, to quarter 13 (peak in quarter 14).",
+   "check": {
+    "out.summary.ad_model_break_step": [13, 13],
+    "out.summary.peak_defection_step": [14, 14]
+   },
+   "plot": ["out.time_series.incumbent_share", "out.time_series.ad_revenue"]
+  },
+  {
+   "name": "No imitation (q 0), 240 quarters",
+   "settings": {"q_sl": 0.0, "steps_sl": 240},
+   "expect": "Without the alternatives' network effect, 84% of volume is retained at quarter 20 and the break comes in quarter 81.",
+   "check": {
+    "out.summary.ad_model_break_step": [81, 81],
+    "out.time_series.incumbent_share@20": [0.83, 0.845]
+   },
+   "observe": ["out.summary.final_incumbent_share"],
+   "plot": ["out.time_series.incumbent_share", "out.time_series.ad_revenue"]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "title": "When does climate framing tip into doomerism?",
+ "motivation": "Climate communicators have to describe tail outcomes (\"civilizational disruption\" versus \"true uninhabitability\" under different SSP pathways) without pushing the audience into either apathy or doomerism. People do not read a frame in isolation: whether someone adopts a collapse frame depends on how many others already have.\n\nThis notebook is a Granovetter threshold model (*The Model Thinker*, ch. 19). Each of 500 audience members has a personal threshold: the share of others already using the collapse frame that would make them adopt it too. Each news cycle, anyone whose threshold is met switches, and nobody switches back. The question is which features of the audience decide whether the frame stays marginal or takes over.",
+ "assumptions": [
+  "**500 audience members**, with thresholds drawn from a normal distribution with **mean 0.2** and **standard deviation 0.25**, then clipped to the range 0 to 1.",
+  "**10 initial communicators** are switched on at the start, whatever their own threshold.",
+  "Clipping matters: with mean 0.2 and dispersion 0.25, about a fifth of the audience gets a threshold of exactly 0 and adopts the frame in the first news cycle without needing anyone else.",
+  "Everyone sees the whole audience's adoption share. There is no network, no media hierarchy and no counter-frame.",
+  "Adoption is permanent. The SSP pathway and the evidence itself never enter the model; the frame spreads by social proof only.",
+  "One step is one news cycle; the run lasts 50. Runs are seeded (seed 42)."
+ ],
+ "results": "1. **At the defaults the cascade is immediate.** **25%** of the audience holds the frame after one news cycle and **100%** by cycle 5. Most of the first wave are people whose threshold was clipped to zero, not people persuaded by the 10 initial communicators.\n2. **Narrowing the spread of thresholds stops it.** Holding the mean at 0.2, the cascade dies at dispersion **0.08** (only **2.8%** ever adopt) and runs to **100%** at **0.09**. At 0.05 the frame stays with the 10 initial communicators (**2%**).\n3. **Seeding matters only at the edge.** At dispersion 0.07 the outcome depends on the number of initial communicators: 10 give **2%**, 20 give **4.8%**, and **25** tip the audience to **100%**. Away from the edge, seeding is irrelevant: at the default dispersion, a single communicator still produces 100%.\n4. **The mean threshold is also a tipping lever.** At mean 0.41 the frame reaches **99%** of the audience (taking about 20 cycles); at **0.42** it stops at **17.8%**. At mean 0.5 only **4.8%** adopt.\n5. **Very wide dispersion leaves holdouts.** At dispersion 0.5 the cascade stops at **92.6%**: the audience members whose thresholds are clipped at 1.0 can never be moved.\n\n*Note:* the Analysis tab says the lever is dispersion, \"not threshold_mean\". The model shows both are levers: the cascade flips between mean 0.41 and 0.42 just as sharply as it flips between dispersion 0.08 and 0.09.",
+ "limitations": [
+  "No network: everyone reacts to the population-wide share. Clustered audiences can sustain local cascades that this model cannot show.",
+  "Adoption is irreversible, so the model has no way to show doomerism fading or apathy being reversed.",
+  "The tipping points depend heavily on clipping the normal distribution at zero, which turns part of the audience into spontaneous adopters. A different threshold distribution would put the tipping points elsewhere.",
+  "Single seeded draw of thresholds: the exact tipping values (0.08/0.09, 0.41/0.42, 20/25 seeds) would shift somewhat with another seed.",
+  "The threshold distribution selector is fixed to 'normal' in this notebook."
+ ],
+ "output": "out",
+ "metric_labels": {
+  "out.summary.equilibrium_fraction": "final share holding the doom frame",
+  "out.summary.max_active_fraction": "peak share holding the doom frame",
+  "out.time_series.active_fraction@1": "share after 1 news cycle",
+  "out.time_series.active_fraction@5": "share after 5 news cycles",
+  "out.time_series.active_fraction@10": "share after 10 news cycles",
+  "out.time_series.active_fraction@20": "share after 20 news cycles",
+  "out.final_state.active_count": "audience members holding the frame",
+  "out.time_series.active_fraction": "share holding the doom frame"
+ },
+ "recipes": [
+  {
+   "name": "Baseline: mean 0.2, dispersion 0.25",
+   "settings": {},
+   "expect": "About 25% adopt in the first news cycle and the whole audience holds the frame by cycle 5.",
+   "check": {
+    "out.time_series.active_fraction@1": [0.24, 0.256],
+    "out.time_series.active_fraction@5": [0.999, 1.0],
+    "out.summary.equilibrium_fraction": [0.999, 1.0]
+   },
+   "plot": ["out.time_series.active_fraction"]
+  },
+  {
+   "name": "Homogeneous audience (dispersion 0.08)",
+   "settings": {"threshold_std_sl": 0.08},
+   "expect": "Same mean, narrower spread: the cascade dies with only about 2.8% holding the frame.",
+   "check": {
+    "out.summary.equilibrium_fraction": [0.024, 0.032]
+   },
+   "observe": ["out.final_state.active_count"],
+   "plot": ["out.time_series.active_fraction"]
+  },
+  {
+   "name": "Just past the tipping point (dispersion 0.09)",
+   "settings": {"threshold_std_sl": 0.09},
+   "expect": "A 0.01 wider spread is enough: the frame reaches 100% of the audience by cycle 10.",
+   "check": {
+    "out.summary.equilibrium_fraction": [0.999, 1.0],
+    "out.time_series.active_fraction@10": [0.999, 1.0]
+   },
+   "observe": ["out.time_series.active_fraction@5"],
+   "plot": ["out.time_series.active_fraction"]
+  },
+  {
+   "name": "Seeding near the edge (dispersion 0.07, 25 communicators)",
+   "settings": {"threshold_std_sl": 0.07, "initial_active_sl": 25},
+   "expect": "With 10 communicators this audience stays at 2% and with 20 at 4.8%. With 25 the frame takes over completely.",
+   "check": {
+    "out.summary.equilibrium_fraction": [0.999, 1.0]
+   },
+   "observe": ["out.time_series.active_fraction@5", "out.time_series.active_fraction@10"],
+   "plot": ["out.time_series.active_fraction"]
+  },
+  {
+   "name": "Seeding away from the edge (1 communicator)",
+   "settings": {"initial_active_sl": 1},
+   "expect": "At the default dispersion a single communicator is enough: the outcome is still 100%.",
+   "check": {
+    "out.summary.equilibrium_fraction": [0.999, 1.0]
+   },
+   "observe": ["out.time_series.active_fraction@1"],
+   "plot": ["out.time_series.active_fraction"]
+  },
+  {
+   "name": "More sceptical audience (mean 0.42)",
+   "settings": {"threshold_mean_sl": 0.42},
+   "expect": "The cascade stalls at about 17.8%. At mean 0.41 it reaches 99%, so the mean is a tipping lever too.",
+   "check": {
+    "out.summary.equilibrium_fraction": [0.17, 0.186]
+   },
+   "plot": ["out.time_series.active_fraction"]
+  },
+  {
+   "name": "Very wide dispersion (0.5)",
+   "settings": {"threshold_std_sl": 0.5},
+   "expect": "The cascade still runs but stops at about 92.6%, because members with a threshold of 1.0 never adopt.",
+   "check": {
+    "out.summary.equilibrium_fraction": [0.92, 0.932]
+   },
+   "plot": ["out.time_series.active_fraction"]
+  }
+ ]
+}

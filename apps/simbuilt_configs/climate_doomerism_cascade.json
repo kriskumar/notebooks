@@ -1,0 +1,41 @@
+{
+  "card": 2774,
+  "abstractABM": {
+    "model_class": "GranovetterThresholdModel",
+    "description": "Adoption of the 'civilizational collapse' frame as a threshold cascade through an audience with heterogeneous scepticism.",
+    "parameters": {
+      "n_agents": 500,
+      "threshold_dist": "normal",
+      "threshold_mean": 0.2,
+      "threshold_std": 0.25,
+      "initial_active": 10
+    },
+    "simulation": {
+      "seed": 42,
+      "steps": 50
+    },
+    "labels": {
+      "params": {
+        "n_agents": "audience size",
+        "threshold_dist": "threshold distribution (uniform | normal | constant)",
+        "threshold_mean": "mean threshold to adopt the doom frame",
+        "threshold_std": "dispersion of thresholds (audience heterogeneity)",
+        "initial_active": "initial doom-framing communicators",
+        "steps": "steps (news cycles)"
+      },
+      "states": {
+        "inactive": "has not adopted the doom frame",
+        "active": "framing the threshold as collapse"
+      },
+      "metrics": {
+        "active_fraction": "share holding the doom frame",
+        "equilibrium_fraction": "equilibrium share holding the doom frame",
+        "max_active_fraction": "peak share holding the doom frame",
+        "cascade_occurred": "cascade occurred (>50% adopted)"
+      }
+    },
+    "model_type": "step_based",
+    "model_name": "climate_doomerism_cascade"
+  },
+  "analysis_markdown": "# Origin\n\n**Channel:** Odd Lots / \ud83c\udf32climate\n**Model type:** ABM \u2014 Granovetter threshold cascade (The Model Thinker, ch. 19)\n**Structural question:** Framing choices are not read in isolation \u2014 each person's\nwillingness to adopt a collapse frame depends on how many others already have.\nWhen does careful threshold communication tip into a doomerism cascade, and what\ncontrols it?\n\n**Original question:**\n> What is the academic consensus on the probability distribution between\n> \"civilizational disruption\" and \"true uninhabitability\" under various SSP\n> pathways \u2014 and how do communicators navigate framing these thresholds without\n> inducing either apathy or doomerism?\n\n## Core mechanism\n\nEvery member of the audience carries a personal threshold: the share of others\nalready framing the situation as collapse that would make them adopt that frame\ntoo. Each step, anyone whose threshold is met by the current active share\nswitches, and never switches back. The frame spreads by social proof, not by\nevidence \u2014 the SSP pathway itself never enters the model.\n\n## Reading the trajectory\n\nThe lever is `threshold_std`, **not** `threshold_mean`. Hold the mean at 0.2 and\nshrink the dispersion toward 0.05: the cascade dies, because a homogeneous\naudience has no low-threshold bridge to carry it. Widen it and the cascade runs\neven though the average person is no more receptive than before.\n\nThis is the communicator's actual problem. Apathy and doomerism are the two\nabsorbing outcomes of the same distribution, and which one you get is set by the\nshape of the audience rather than by the accuracy of the framing. `initial_active`\nmatters only near the tipping point \u2014 below it, seeding more communicators\nchanges nothing; above it, the cascade was going to run anyway.\n"
+}

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:20.245
+About twenty million barrels a day normally pass through the Strait of Hormuz. Sell-side forecasts of a hundred and fifty to two hundred dollars assume those barrels are simply lost. This model asks how far three stabilisers bring the price back down: pipelines that bypass the strait, strategic reserve releases, and demand destruction.
+
+00:00:20.900 --> 00:00:42.319
+The key assumptions. The disruption ramps to eighty six percent of flows within about five days. Bypass pipelines build slowly, over roughly four months. Strategic reserves cover a quarter of the gap. Demand falls as the price climbs above eighty dollars. And the price chases a target set by the remaining supply gap, with about a two week lag.
+
+00:00:43.000 --> 00:00:57.229
+Baseline: 86% closure, first 100 days. With the default settings, oil climbs from seventy two dollars to about eighty five in the first week, a hundred and three by day fourteen, and peaks near a hundred and twenty.
+
+00:00:57.900 --> 00:01:11.340
+Extended closure: one year. Run the closure for a full year and the price eases back towards a hundred and eleven dollars, as pipelines, reserves and lost demand together offset more than half of the missing barrels.
+
+00:01:12.000 --> 00:01:27.765
+No stabilisers (no pipelines, SPR or demand response). Switch off all three stabilisers and the whole seventeen million barrels a day is lost. The price settles near a hundred and sixty seven dollars, which is where the bearish forecasts sit.
+
+00:01:28.500 --> 00:01:36.585
+No SPR release. Without strategic reserve releases, the peak is about ten dollars higher, at roughly a hundred and thirty one.
+
+00:01:37.200 --> 00:01:50.619
+Panic pricing (price sensitivity 16). Double the price sensitivity for a nineteen seventy three style panic, and the peak reaches about a hundred and forty seven dollars, still above a hundred and thirty after a year.
+
+00:01:51.400 --> 00:02:05.245
+Full Saudi pipeline (7 mb/d bypass). A larger seven million barrel bypass barely moves the peak, because pipelines ramp slowly, but it pulls the one year price down to about a hundred and five.
+
+00:02:06.000 --> 00:02:22.768
+The Analysis tab's ceasefire setting (max disruption 0). Set the maximum disruption to zero and there is no shock at all; the price stays at seventy two dollars. Note that this removes the disruption from day zero rather than modelling a ceasefire partway through.
+
+00:02:23.500 --> 00:02:36.087
+The model leaves out a few things. It uses a single global price, has no reopening mechanism, and lets strategic reserves release indefinitely. Open the model yourself to try your own scenarios.

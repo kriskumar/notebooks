@@ -1,0 +1,173 @@
+{
+ "title": "Drought-resistant millet: climate push or neighbour pull?",
+ "motivation": "Crop adaptations such as the spread of broomcorn (proso) millet under drought stress travel through two channels: a household's **own failed harvest**, and **copying neighbours** who have already switched. The archaeological record often shows a long period of near-absence followed by a sudden transition. This model asks which channel sets the shape and speed of that transition.\n\nIt is a Bass diffusion model (*The Model Thinker*, ch. 11) of 1,200 cultivator households. Each growing season a household still on the established staple switches with probability `p + q × (share already switched)`. `p` is the climate push; `q` is the social pull.",
+ "assumptions": [
+  "**1,200 households**, none growing millet at season 0. Mixing is global: every household sees the same population-wide share of switchers.",
+  "**p = 0.02** per season (own drought experience) and **q = 0.45** (imitation), so q/p is about 22.",
+  "**Switching is permanent.** Nobody goes back to the old staple, so any run with p > 0 eventually reaches 100%.",
+  "One step is one growing season. The switched share is measured once at the start of each season and every remaining household draws against it.",
+  "Drought severity is constant: `p` does not change over time, and there are no good or bad years.",
+  "Runs are seeded (seed 42), so each setting gives the same path every time."
+ ],
+ "results": "1. **The default transition is quick.** The switched share is **8% after 3 seasons**, **19% after 5**, **72% after 10** and **100% by season 20**. Switching peaks in **season 9**. The continuous-time formula `ln(q/p)/(p+q)` gives 6.6 seasons; the discrete seasonal steps land later.\n2. **A harsher drought compresses the slow phase.** At p = 0.1 switching peaks in **season 5** and 71% have switched by then. At p = 0.01 the peak slips to **season 12** and only 51% have switched by season 10.\n3. **Weak social ties slow the transition but do not stop it.** At q = 0.1 only **27%** have switched by season 10 and **60%** by season 20, with the peak in season 17. By season 80 the share is **99.9%**.\n4. **Climate alone is enough to finish the job, eventually.** With q = 0 the share reaches **18%** at season 10 and **80%** at season 80. With q = 0 and a harsh drought (p = 0.1) it reaches **64%** at season 10 and 100% by season 80.\n\n*Note:* the Analysis tab says that pushing q down makes the transition \"stall part-way regardless of how bad conditions get\". The model does not do that. Because switching is permanent and p is constant, every run with p > 0 keeps climbing; a low q makes the transition slower and more linear, and a harsher drought (higher p) still completes it. The tab's \"years of near-nothing\" is also short at the defaults: 8% have switched by season 3 and 19% by season 5.",
+ "limitations": [
+  "No reversion: households never go back to the old staple, so full adoption is built in. A real stall needs a reason to switch back or a ceiling on suitable land.",
+  "Drought pressure is constant. Real adaptation responds to runs of bad years, which would make p time-varying.",
+  "Global mixing: every household watches the whole population, not its village or trade network.",
+  "Seasons are abstract. The model shows the shape of a transition, not how many calendar years the historical one took.",
+  "Single seeded run: no ensemble, so small differences between settings may be partly sampling noise."
+ ],
+ "output": "out",
+ "metric_labels": {
+  "out.time_series.adoption_rate@3": "share switched after 3 seasons",
+  "out.time_series.adoption_rate@5": "share switched after 5 seasons",
+  "out.time_series.adoption_rate@10": "share switched after 10 seasons",
+  "out.time_series.adoption_rate@20": "share switched after 20 seasons",
+  "out.summary.peak_adoption_step": "season of peak switching",
+  "out.summary.saturation_rate": "final share cultivating millet",
+  "out.time_series.adoption_rate": "share cultivating millet"
+ },
+ "recipes": [
+  {
+   "name": "Baseline: q/p of about 22",
+   "settings": {},
+   "expect": "An S-curve: 8% after 3 seasons, 72% after 10, and 100% by season 20. Switching peaks in season 9.",
+   "check": {
+    "out.time_series.adoption_rate@3": [
+     0.075,
+     0.085
+    ],
+    "out.time_series.adoption_rate@10": [
+     0.705,
+     0.725
+    ],
+    "out.time_series.adoption_rate@20": [
+     0.995,
+     1.0
+    ],
+    "out.summary.peak_adoption_step": [
+     8.5,
+     9.5
+    ]
+   },
+   "observe": [
+    "out.time_series.adoption_rate@5"
+   ],
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "Harsher drought (p = 0.1)",
+   "settings": {
+    "p_sl": 0.1
+   },
+   "expect": "The slow phase disappears: peak switching in season 5, with about 71% already switched by then.",
+   "check": {
+    "out.summary.peak_adoption_step": [
+     4.5,
+     5.5
+    ],
+    "out.time_series.adoption_rate@5": [
+     0.695,
+     0.715
+    ]
+   },
+   "observe": [
+    "out.time_series.adoption_rate@10"
+   ],
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "Milder drought (p = 0.01)",
+   "settings": {
+    "p_sl": 0.01
+   },
+   "expect": "A longer quiet start: peak switching in season 12, and only about 51% switched by season 10.",
+   "check": {
+    "out.summary.peak_adoption_step": [
+     11.5,
+     12.5
+    ],
+    "out.time_series.adoption_rate@10": [
+     0.5,
+     0.525
+    ]
+   },
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "Weak social ties (q = 0.1)",
+   "settings": {
+    "q_sl": 0.1
+   },
+   "expect": "Slow but not stalled: about 27% by season 10 and 60% by season 20, peaking in season 17, then 99.9% by season 80.",
+   "check": {
+    "out.time_series.adoption_rate@10": [
+     0.26,
+     0.275
+    ],
+    "out.time_series.adoption_rate@20": [
+     0.585,
+     0.61
+    ],
+    "out.summary.peak_adoption_step": [
+     16.5,
+     17.5
+    ],
+    "out.summary.saturation_rate": [
+     0.995,
+     1.0
+    ]
+   },
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "No social channel (q = 0)",
+   "settings": {
+    "q_sl": 0.0
+   },
+   "expect": "No S-curve: a steady climb to about 18% by season 10 and 80% by season 80.",
+   "check": {
+    "out.time_series.adoption_rate@10": [
+     0.17,
+     0.185
+    ],
+    "out.summary.saturation_rate": [
+     0.79,
+     0.81
+    ]
+   },
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  },
+  {
+   "name": "Harsh drought, no social channel (p = 0.1, q = 0)",
+   "settings": {
+    "p_sl": 0.1,
+    "q_sl": 0.0
+   },
+   "expect": "Climate pressure alone completes the transition: about 64% by season 10 and 100% by season 80.",
+   "check": {
+    "out.time_series.adoption_rate@10": [
+     0.63,
+     0.655
+    ],
+    "out.summary.saturation_rate": [
+     0.999,
+     1.0
+    ]
+   },
+   "plot": [
+    "out.time_series.adoption_rate"
+   ]
+  }
+ ]
+}

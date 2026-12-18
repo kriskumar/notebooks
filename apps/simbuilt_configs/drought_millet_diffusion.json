@@ -1,0 +1,38 @@
+{
+  "card": 2775,
+  "abstractABM": {
+    "model_class": "BassAdoptionModel",
+    "description": "Diffusion of drought-resistant millet cultivation through a farming population under climate stress.",
+    "parameters": {
+      "n_agents": 1200,
+      "p": 0.02,
+      "q": 0.45
+    },
+    "simulation": {
+      "seed": 42,
+      "steps": 80
+    },
+    "labels": {
+      "params": {
+        "n_agents": "cultivator households",
+        "p": "p \u2014 independent switching (own drought experience)",
+        "q": "q \u2014 imitation from neighbouring cultivators",
+        "steps": "steps (growing seasons)"
+      },
+      "states": {
+        "potential": "growing the established staple",
+        "adopter": "cultivating drought-resistant millet"
+      },
+      "metrics": {
+        "adopters": "households cultivating millet",
+        "adoption_rate": "share cultivating millet",
+        "peak_adoption_step": "season of peak switching",
+        "saturation_rate": "final share cultivating millet",
+        "total_adopters": "total households switched"
+      }
+    },
+    "model_type": "step_based",
+    "model_name": "drought_millet_diffusion"
+  },
+  "analysis_markdown": "# Origin\n\n**Channel:** Odd Lots / \ud83c\udf32climate\n**Model type:** ABM \u2014 Bass diffusion (The Model Thinker, ch. 11)\n**Structural question:** Historical crop adaptation spreads through two distinct\nchannels \u2014 a household's own drought experience, and copying neighbours who\nalready switched. Which channel sets the shape and the speed of the transition?\n\n**Original question:**\n> What is the cultivation and diffusion history of drought-resistant millets\n> (particularly broomtail/proso millet) and how does it relate to historical\n> climate adaptation strategies?\n\n## Core mechanism\n\nEach season a household still growing the established staple switches with\nprobability `p + q * (share already switched)`. The `p` term is independent \u2014\nthe household's own failed harvest. The `q` term is social \u2014 it scales with how\nmany neighbours have already made the switch. Adoption is absorbing: nobody\nswitches back, which is why the curve saturates instead of cycling.\n\n## Reading the trajectory\n\n`q/p \u2248 22` here, and that ratio is the whole story. A high ratio produces the\nclassic S-curve: years of near-nothing, then a steep transition, then a long\ntail \u2014 which is exactly the pattern the archaeological record shows for millet,\nand exactly why an adaptation looks like it \"suddenly\" appeared.\n\nPeak switching lands near `ln(q/p) / (p+q)`. Push `p` up \u2014 a harsher, more\nwidely-experienced drought \u2014 and the slow phase collapses: adoption goes broad\nand shallow instead of late and steep. Push `q` down \u2014 fragmented communities,\nweak agricultural extension \u2014 and the transition stalls part-way regardless of\nhow bad conditions get. The social channel, not the climate signal, governs\nwhether diffusion completes.\n"
+}
