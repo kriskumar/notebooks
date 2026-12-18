@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app.title or app.display_name }} · Goose Macro Models</title>
+  <meta name="description" content="{{ app.blurb or app.title }}">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="Goose Macro Models">
+  <meta property="og:title" content="{{ app.title or app.display_name }}">
+  <meta property="og:description" content="{{ app.blurb or 'A narrated walkthrough of the model, its assumptions and scenarios.' }}">
+  <meta property="og:url" content="{{ site_url }}/watch/{{ app.stem }}.html">
+  {% if app.poster %}<meta property="og:image" content="{{ site_url }}/{{ app.poster }}">{% endif %}
+  <meta property="og:video" content="{{ site_url }}/{{ app.video }}">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1440">
+  <meta property="og:video:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ app.title or app.display_name }}">
+  {% if app.poster %}<meta name="twitter:image" content="{{ site_url }}/{{ app.poster }}">{% endif %}
+  <link rel="icon" href="../favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ['"Space Grotesk"', 'sans-serif'], sans: ['Inter', 'sans-serif'], mono: ['"IBM Plex Mono"', 'monospace'] },
+      colors: { ink: '#0b1120', panel: '#111a2e', line: '#1f2a44', amber: { DEFAULT: '#f59e0b' } } } } };
+  </script>
+  <style>
+    body { background: radial-gradient(1200px 600px at 15% -10%, rgba(245,158,11,.10), transparent 60%), #0b1120; }
+    .chap[data-on="1"] { background: rgba(245,158,11,.14); color: #fcd34d; }
+  </style>
+</head>
+<body class="font-sans text-slate-200 min-h-screen">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8">
+    <a href="../" class="font-mono text-xs tracking-[.25em] uppercase text-amber hover:underline">🪿 Goose Macro Models · all models</a>
+    <div class="flex flex-col md:flex-row md:items-end gap-4 mt-4 mb-6">
+      <div class="flex-1">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">{{ app.display_name }} · {{ app.kind }}</div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight mt-1">{{ app.title or app.display_name }}</h1>
+        {% if app.blurb %}<p class="mt-2 text-slate-400 max-w-3xl">{{ app.blurb }}</p>{% endif %}
+      </div>
+      <div class="flex gap-2 shrink-0">
+        <button id="copy" class="rounded-lg border border-line hover:border-amber px-3.5 py-2 text-sm text-white">Copy link</button>
+        <a href="../{{ app.html_path }}" class="rounded-lg bg-amber text-ink px-4 py-2 text-sm font-semibold">Open model →</a>
+      </div>
+    </div>
+    <div class="rounded-2xl overflow-hidden border border-line bg-panel grid md:grid-cols-[1fr_280px]">
+      <video id="v" src="../{{ app.video }}" {% if app.poster %}poster="../{{ app.poster }}"{% endif %} controls playsinline preload="metadata" class="w-full bg-black aspect-video">
+        <track kind="captions" src="../{{ app.video[:-4] }}.vtt" srclang="en" label="English">
+      </video>
+      <ol id="chapters" class="max-h-[70vh] overflow-y-auto p-2 text-sm md:border-l border-line">
+        {% for c in app.chapters %}
+        <li><button class="chap w-full text-left px-3 py-2 rounded-lg hover:bg-white/5 flex gap-3" data-t="{{ c.start }}">
+          <span class="font-mono text-xs text-slate-500 pt-0.5 w-10 shrink-0">{{ '%d:%02d' % ((c.start // 60)|int, (c.start % 60)|int) }}</span><span>{{ c.name }}</span></button></li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% if app.scenarios %}<p class="mt-4 text-xs text-slate-500">Every scenario shown was re-run against the live model before recording ({{ app.scenarios }} verified scenarios).</p>{% endif %}
+  </div>
+  <script>
+    const v = document.getElementById('v'), chaps = [...document.querySelectorAll('.chap')];
+    const t0 = parseFloat((location.hash.match(/t=([\d.]+)/) || [])[1]);
+    if (!isNaN(t0)) v.src = v.getAttribute('src') + `#t=${t0}`;
+    chaps.forEach(b => b.addEventListener('click', () => { v.currentTime = +b.dataset.t; v.play(); }));
+    v.addEventListener('timeupdate', () => {
+      let on = -1; chaps.forEach((b, i) => { if (v.currentTime >= +b.dataset.t) on = i; });
+      chaps.forEach((b, i) => b.dataset.on = i === on ? '1' : '0');
+    });
+    document.getElementById('copy').addEventListener('click', async e => {
+      const t = Math.floor(v.currentTime);
+      const url = location.origin + location.pathname + (t > 1 ? `#t=${t}` : '');
+      await navigator.clipboard.writeText(url);
+      e.target.textContent = t > 1 ? `Copied (at ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')})` : 'Copied';
+      setTimeout(() => e.target.textContent = 'Copy link', 2000);
+    });
+  </script>
+</body>
+</html>

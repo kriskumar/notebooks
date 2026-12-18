@@ -189,8 +189,9 @@ def _generate_index(output_dir: Path, template_file: Path, notebooks_data: List[
 
 def _model_meta(app: Path, guides_dir: Path, videos_dir: Path) -> dict:
     """Landing-page card data for one model: kind, guide headline/blurb, scenario count, video."""
-    head = app.read_text()[:600]
-    kind = "Agent-based" if "ABM" in head or "agent-based" in head.lower() else "System dynamics"
+    source = app.read_text()
+    # ABM apps embed BaseStepModel (often after a long PEP 723 script header); SD apps don't.
+    kind = "Agent-based" if "BaseStepModel" in source or "agent-based" in source[:600].lower() else "System dynamics"
     guide_path = guides_dir / f"{app.stem}.json"
     guide = json.loads(guide_path.read_text()) if guide_path.exists() else {}
     blurb = None
@@ -206,6 +207,7 @@ def _model_meta(app: Path, guides_dir: Path, videos_dir: Path) -> dict:
     chapters = videos_dir / f"{app.stem}_chapters.json"
     poster = videos_dir / f"{app.stem}.jpg"
     return {
+        "stem": app.stem,
         "kind": kind,
         "title": guide.get("title"),
         "blurb": blurb,
@@ -225,6 +227,19 @@ def _copy_videos(videos_dir: Path, output_dir: Path) -> None:
     for f in videos_dir.iterdir():
         if f.suffix in (".mp4", ".vtt", ".json", ".jpg"):
             shutil.copy2(f, dest / f.name)
+
+
+def _write_share_pages(apps: List[dict], output_dir: Path, template_file: Path, site_url: str) -> None:
+    """One shareable page per explainer video (watch/<stem>.html) with Open Graph tags,
+    so a pasted link previews with the poster and title in Slack, email or social media."""
+    env = jinja2.Environment(loader=jinja2.FileSystemLoader(template_file.parent), autoescape=True)
+    template = env.get_template(template_file.name)
+    dest = output_dir / "watch"
+    for app in apps:
+        if not app.get("video"):
+            continue
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / f"{app['stem']}.html").write_text(template.render(app=app, site_url=site_url.rstrip("/")))
 
 
 def _export(folder: Path, output_dir: Path, as_app: bool=False) -> List[dict]:
@@ -273,6 +288,7 @@ def _export(folder: Path, output_dir: Path, as_app: bool=False) -> List[dict]:
 def main(
     output_dir: Union[str, Path] = "_site",
     template: Union[str, Path] = "templates/tailwind.html.j2",
+    site_url: str = "https://notebooks.quantie.com",
 ) -> None:
     """Main function to export marimo notebooks.
 
@@ -316,6 +332,7 @@ def main(
 
     # Generate the index.html file that lists all notebooks and apps
     _generate_index(output_dir=output_dir, notebooks_data=notebooks_data, apps_data=apps_data, template_file=template_file)
+    _write_share_pages(apps_data, output_dir, Path("templates/watch.html.j2"), site_url)
 
     logger.info(f"Build completed successfully. Output directory: {output_dir}")
 

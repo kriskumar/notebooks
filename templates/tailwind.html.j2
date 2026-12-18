@@ -29,9 +29,8 @@
 </head>
 <body class="font-sans text-slate-200 min-h-screen">
 {% macro model_card(app) %}
-  <article class="card flex flex-col rounded-2xl border border-line bg-panel/80 backdrop-blur overflow-hidden" data-kind="{{ app.kind }}">
-    {% if app.video %}
-    <button class="poster relative aspect-video overflow-hidden bg-black group" data-video="{{ app.video }}"
+  <article class="card flex flex-col rounded-2xl border border-line bg-panel/80 backdrop-blur overflow-hidden" data-kind="{{ app.kind }}" data-stem="{{ app.stem }}">
+    <button class="poster relative aspect-video overflow-hidden bg-black group" data-video="{{ app.video }}" data-stem="{{ app.stem }}"
             data-title="{{ app.title or app.display_name }}" data-href="{{ app.html_path }}"
             data-chapters='{{ app.chapters|tojson }}' aria-label="Watch the {{ app.display_name }} explainer">
       {% if app.poster %}<img src="{{ app.poster }}" alt="" loading="lazy" class="w-full h-full object-cover">
@@ -42,12 +41,6 @@
       </span>
       <span class="absolute left-3 bottom-3 font-mono text-[11px] text-amber bg-ink/80 px-2 py-1 rounded">Explainer · {{ app.chapters|length }} chapters</span>
     </button>
-    {% else %}
-    <a href="{{ app.html_path }}" class="relative aspect-video flex items-center justify-center bg-gradient-to-br from-slate-800 to-ink">
-      <span class="font-display text-6xl text-slate-700">{{ '◎' if app.kind == 'Agent-based' else '∿' }}</span>
-      <span class="absolute left-3 bottom-3 font-mono text-[11px] text-slate-500">Explainer coming soon</span>
-    </a>
-    {% endif %}
     <div class="flex flex-col flex-1 p-5">
       <div class="flex items-center gap-2 mb-2">
         <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">{{ app.display_name }}</span>
@@ -61,6 +54,19 @@
       </div>
     </div>
   </article>
+{% endmacro %}
+{% macro compact_card(app) %}
+  <a href="{{ app.html_path }}" class="card group flex flex-col rounded-xl border border-line bg-panel/80 p-4" data-kind="{{ app.kind }}">
+    <div class="flex items-center gap-2">
+      <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 truncate">{{ app.display_name }}</span>
+      <span class="ml-auto shrink-0 text-[10px] px-1.5 py-0.5 rounded-full border {{ 'border-sky-700 text-sky-300' if app.kind == 'Agent-based' else 'border-amber/50 text-amber' }}">{{ 'ABM' if app.kind == 'Agent-based' else 'SD' }}</span>
+    </div>
+    <div class="font-display text-[15px] font-semibold text-white leading-snug mt-1.5">{{ app.title or app.display_name }}</div>
+    <div class="mt-auto pt-3 flex items-center text-xs text-slate-500">
+      {% if app.scenarios %}<span>{{ app.scenarios }} scenarios</span>{% endif %}
+      <span class="ml-auto text-slate-300 group-hover:text-amber">Open model →</span>
+    </div>
+  </a>
 {% endmacro %}
   <div class="grid-bg min-h-screen">
   <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10">
@@ -83,10 +89,20 @@
 
     <main>
       {% if apps %}
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="models">
-        {% for app in apps|selectattr('video') %}{{ model_card(app) }}{% endfor %}
-        {% for app in apps|rejectattr('video') %}{{ model_card(app) }}{% endfor %}
+      {% set with_video = apps|selectattr('video')|list %}
+      {% set without_video = apps|rejectattr('video')|list %}
+      {% if with_video %}
+      <h2 class="font-display text-sm uppercase tracking-[.2em] text-slate-400 mb-4">Explainers · {{ with_video|length }}</h2>
+      <div class="models grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {% for app in with_video %}{{ model_card(app) }}{% endfor %}
       </div>
+      {% endif %}
+      {% if without_video %}
+      <h2 id="more-models" class="font-display text-sm uppercase tracking-[.2em] text-slate-400 mt-14 mb-4">More models · {{ without_video|length }}</h2>
+      <div class="models grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {% for app in without_video %}{{ compact_card(app) }}{% endfor %}
+      </div>
+      {% endif %}
       {% endif %}
 
       {% if notebooks %}
@@ -113,7 +129,8 @@
     <div class="rounded-2xl overflow-hidden border border-line bg-panel">
       <div class="flex items-center gap-3 px-5 py-3 border-b border-line">
         <h3 id="p-title" class="font-display text-lg font-semibold text-white truncate"></h3>
-        <a id="p-open" class="ml-auto shrink-0 rounded-lg bg-amber text-ink px-3.5 py-1.5 text-sm font-semibold">Open model →</a>
+        <button id="p-copy" class="ml-auto shrink-0 rounded-lg border border-line hover:border-amber px-3 py-1.5 text-sm text-white">Copy link</button>
+        <a id="p-open" class="shrink-0 rounded-lg bg-amber text-ink px-3.5 py-1.5 text-sm font-semibold">Open model →</a>
         <button id="p-close" class="shrink-0 w-8 h-8 rounded-lg hover:bg-white/10 text-xl leading-none" aria-label="Close">×</button>
       </div>
       <div class="grid md:grid-cols-[1fr_260px]">
@@ -127,8 +144,19 @@
     const dlg = document.getElementById('player'), vid = document.getElementById('p-video'), list = document.getElementById('p-chapters');
     const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    let chapters = [];
+    let chapters = [], stem = null;
+    // Share URL: the per-video page (it previews with poster + title when pasted), at the current time.
+    const shareUrl = () => {
+      const t = Math.floor(vid.currentTime);
+      return new URL(`watch/${stem}.html`, location.href.split('#')[0]).href + (t > 1 ? `#t=${t}` : '');
+    };
+    document.getElementById('p-copy').addEventListener('click', async e => {
+      await navigator.clipboard.writeText(shareUrl());
+      e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy link', 2000);
+    });
     document.querySelectorAll('[data-video]').forEach(btn => btn.addEventListener('click', () => {
+      stem = btn.dataset.stem;
+      history.replaceState(null, '', `#watch=${stem}`);
       document.getElementById('p-title').textContent = btn.dataset.title;
       document.getElementById('p-open').href = btn.dataset.href;
       chapters = JSON.parse(btn.dataset.chapters || '[]');
@@ -150,10 +178,19 @@
     const close = () => { vid.pause(); dlg.close(); };
     document.getElementById('p-close').addEventListener('click', close);
     dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-    dlg.addEventListener('close', () => vid.pause());
+    dlg.addEventListener('close', () => { vid.pause(); history.replaceState(null, '', location.pathname); });
+    // Deep link: index.html#watch=<stem>&t=<seconds> opens that explainer straight away.
+    const m = location.hash.match(/watch=([\w-]+)(?:&t=([\d.]+))?/);
+    if (m) {
+      const btn = document.querySelector(`[data-video][data-stem="${m[1]}"]`);
+      if (btn) {
+        btn.click();
+        if (m[2]) vid.src = vid.getAttribute('src') + `#t=${m[2]}`;  // media fragment: starts there even before metadata loads
+      }
+    }
     document.querySelectorAll('#filters .chip').forEach(chip => chip.addEventListener('click', () => {
       document.querySelectorAll('#filters .chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
-      document.querySelectorAll('#models article').forEach(a =>
+      document.querySelectorAll('.models > [data-kind]').forEach(a =>
         a.style.display = chip.dataset.kind === 'all' || a.dataset.kind === chip.dataset.kind ? '' : 'none');
     }));
   </script>
