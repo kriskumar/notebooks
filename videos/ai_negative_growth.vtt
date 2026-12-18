@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:19.883
+If AI replaces labour, income moves from workers, who spend most of what they earn, to owners of capital, who spend little of it. This model asks whether that shift alone can push output down, even while AI raises what the economy is able to produce, and how much redistribution it would take to stop the decline.
+
+00:00:20.500 --> 00:00:41.193
+The key assumptions. AI adoption follows an S-curve. As it spreads, the labour share falls from sixty percent towards a floor. Workers spend ninety percent of what they earn, owners only twenty. Output is set by demand, through the Keynesian multiplier, and capital builds from savings while depreciating five percent a year.
+
+00:00:41.900 --> 00:00:59.201
+Baseline: AI displaces labour, no policy. With no policy response, GDP falls by almost half, from a hundred to about fifty two, as the multiplier halves and the capital stock runs down. Real output booms first, then ends below where it started.
+
+00:00:59.900 --> 00:01:11.121
+UBI of 25% of owner income. A universal basic income funded by a quarter of owner income is not enough. GDP still falls, to about sixty seven.
+
+00:01:11.800 --> 00:01:21.229
+UBI of 50%: near-full recovery. Redistribute half of owner income and GDP ends at about ninety three, close to where it started.
+
+00:01:21.900 --> 00:01:34.252
+UBI of 75%: growth instead of decline. At three quarters, redistribution turns the AI productivity gain into demand, and GDP ends near a hundred and fifty one.
+
+00:01:34.900 --> 00:01:47.465
+Partial automation (labour-share floor 0.30). If automation stops with labour still earning thirty percent of income, the collapse is softer, with GDP ending near sixty eight.
+
+00:01:48.100 --> 00:02:00.559
+Slow AI adoption (0.2/yr). Slower adoption reaches the same destination, with GDP around fifty three, but the boom in real output on the way is much smaller.
+
+00:02:01.300 --> 00:02:10.047
+Fast AGI adoption (0.8/yr). Fast adoption also ends in the same place, after a bigger and shorter boom.
+
+00:02:10.700 --> 00:02:24.652
+The model is demand side only, with no monetary policy response, no budget constraint on the basic income, and no new kinds of work for displaced labour. Open the model to test your own adoption and policy paths.

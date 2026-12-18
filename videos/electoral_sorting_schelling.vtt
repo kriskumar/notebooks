@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:20.224
+Forecasts of states like Texas, Georgia and Ohio often assume that people who move sort themselves politically. A common inference runs backwards: counties are sorted, so voters must strongly prefer neighbours who share their politics. This agent-based model tests that inference with households of two parties on a grid of precincts.
+
+00:00:20.900 --> 00:00:40.292
+The setup. Households live on a forty by forty grid, with nine in ten precincts occupied. A household stays put if at least thirty five percent of its neighbours share its party, so it is happy being in the local minority. Unhappy households move to a random empty precinct, and nobody ever changes party.
+
+00:00:41.000 --> 00:00:56.765
+Baseline: households content as a 35% minority. Even this mild preference sorts the map. The sorting index climbs from one half to about three quarters, most of it within five periods, and almost every household ends up content.
+
+00:00:57.500 --> 00:01:06.545
+Below the floor (threshold 0.25). Below that level there is little sorting at all: the index only reaches about fifty six percent.
+
+00:01:07.200 --> 00:01:16.864
+Preference for a co-partisan majority (threshold 0.5). Wanting at least half your neighbours on your side pushes the index to about eighty six percent.
+
+00:01:17.500 --> 00:01:26.695
+Strong preference (threshold 0.6). A strong preference produces near complete separation, with the index around ninety seven percent.
+
+00:01:27.300 --> 00:01:38.244
+Gridlock (threshold 0.8). Demand too much and the map never settles. Only about one household in five is content, and sorting stalls near fifty eight percent.
+
+00:01:38.900 --> 00:01:48.329
+Tight housing (density 0.99). With only sixteen empty precincts, sorting still reaches about seventy one percent, close to the baseline.
+
+00:01:49.000 --> 00:02:00.072
+No empty precincts (density 1.0). With nowhere to move, nothing sorts. The index stays near its starting value and about one household in seven remains unhappy.
+
+00:02:00.700 --> 00:02:14.545
+The model leaves out jobs, house prices and family as reasons to move, and it never converts anyone. But it shows that sorted counties do not require strongly partisan movers. Open the model to try your own thresholds.

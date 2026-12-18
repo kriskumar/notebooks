@@ -1,0 +1,43 @@
+# Narration for the AI negative growth explainer (model-video skill).
+tagline: A demand-side model of how AI-driven labour displacement can shrink output, and how much redistribution offsets it.
+intro: >-
+  If AI replaces labour, income moves from workers, who spend most of what they earn,
+  to owners of capital, who spend little of it. This model asks whether that shift alone
+  can push output down, even while AI raises what the economy is able to produce,
+  and how much redistribution it would take to stop the decline.
+assumptions:
+  - AI adoption follows an S-curve, starting at 1% of the economy
+  - The labour share falls from 0.60 towards a floor as AI spreads
+  - Workers spend 90% of income; owners spend 20%
+  - GDP is demand-determined, through the Keynesian multiplier
+  - Capital accumulates from savings and depreciates 5% a year
+assumptions_say: >-
+  The key assumptions. AI adoption follows an S-curve. As it spreads, the labour share falls
+  from sixty percent towards a floor. Workers spend ninety percent of what they earn, owners only twenty.
+  Output is set by demand, through the Keynesian multiplier, and capital builds from savings
+  while depreciating five percent a year.
+scenarios:
+  "Baseline: AI displaces labour, no policy": >-
+    With no policy response, GDP falls by almost half, from a hundred to about fifty two,
+    as the multiplier halves and the capital stock runs down. Real output booms first, then ends below where it started.
+  "UBI of 25% of owner income": >-
+    A universal basic income funded by a quarter of owner income is not enough. GDP still falls, to about sixty seven.
+  "UBI of 50%: near-full recovery": >-
+    Redistribute half of owner income and GDP ends at about ninety three, close to where it started.
+  "UBI of 75%: growth instead of decline": >-
+    At three quarters, redistribution turns the AI productivity gain into demand, and GDP ends near a hundred and fifty one.
+  "Partial automation (labour-share floor 0.30)": >-
+    If automation stops with labour still earning thirty percent of income, the collapse is softer, with GDP ending near sixty eight.
+  "Slow AI adoption (0.2/yr)": >-
+    Slower adoption reaches the same destination, with GDP around fifty three, but the boom in real output on the way is much smaller.
+  "Fast AGI adoption (0.8/yr)": >-
+    Fast adoption also ends in the same place, after a bigger and shorter boom.
+limitations:
+  - Demand side only; prices, rates and monetary policy don't respond
+  - Owners' spending rate is fixed
+  - No budget constraint on the UBI, and no new kinds of work
+  - Calibrated to the paper's illustrative paths, not estimated from data
+outro: >-
+  The model is demand side only, with no monetary policy response, no budget constraint on the basic income,
+  and no new kinds of work for displaced labour. Open the model to test your own adoption and policy paths.
+link: notebooks.quantie.com/apps/ai_negative_growth.html

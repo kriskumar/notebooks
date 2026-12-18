@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 20.5
+ },
+ {
+  "name": "Baseline: AI displaces labour, no policy",
+  "start": 41.9
+ },
+ {
+  "name": "UBI of 25% of owner income",
+  "start": 59.9
+ },
+ {
+  "name": "UBI of 50%: near-full recovery",
+  "start": 71.8
+ },
+ {
+  "name": "UBI of 75%: growth instead of decline",
+  "start": 81.9
+ },
+ {
+  "name": "Partial automation (labour-share floor 0.30)",
+  "start": 94.9
+ },
+ {
+  "name": "Slow AI adoption (0.2/yr)",
+  "start": 108.1
+ },
+ {
+  "name": "Fast AGI adoption (0.8/yr)",
+  "start": 121.3
+ },
+ {
+  "name": "Limitations",
+  "start": 130.7
+ }
+]

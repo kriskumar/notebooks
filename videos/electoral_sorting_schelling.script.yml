@@ -1,0 +1,42 @@
+# Narration for the electoral sorting (Schelling) explainer (model-video skill).
+tagline: An agent-based Schelling model testing whether sorted counties imply strongly partisan movers.
+intro: >-
+  Forecasts of states like Texas, Georgia and Ohio often assume that people who move sort themselves politically.
+  A common inference runs backwards: counties are sorted, so voters must strongly prefer neighbours who share their politics.
+  This agent-based model tests that inference with households of two parties on a grid of precincts.
+assumptions:
+  - A 40 × 40 grid of precincts, each household with up to 8 neighbours
+  - 90% of precincts occupied; the minority party is 45% of households
+  - A household stays if at least 35% of its neighbours share its party
+  - Unhappy households move to a random empty precinct; moving is free
+  - Nobody changes party; each step is one migration period
+assumptions_say: >-
+  The setup. Households live on a forty by forty grid, with nine in ten precincts occupied.
+  A household stays put if at least thirty five percent of its neighbours share its party,
+  so it is happy being in the local minority. Unhappy households move to a random empty precinct,
+  and nobody ever changes party.
+scenarios:
+  "Baseline: households content as a 35% minority": >-
+    Even this mild preference sorts the map. The sorting index climbs from one half to about three quarters,
+    most of it within five periods, and almost every household ends up content.
+  "Below the floor (threshold 0.25)": >-
+    Below that level there is little sorting at all: the index only reaches about fifty six percent.
+  "Preference for a co-partisan majority (threshold 0.5)": >-
+    Wanting at least half your neighbours on your side pushes the index to about eighty six percent.
+  "Strong preference (threshold 0.6)": >-
+    A strong preference produces near complete separation, with the index around ninety seven percent.
+  "Gridlock (threshold 0.8)": >-
+    Demand too much and the map never settles. Only about one household in five is content, and sorting stalls near fifty eight percent.
+  "Tight housing (density 0.99)": >-
+    With only sixteen empty precincts, sorting still reaches about seventy one percent, close to the baseline.
+  "No empty precincts (density 1.0)": >-
+    With nowhere to move, nothing sorts. The index stays near its starting value and about one household in seven remains unhappy.
+limitations:
+  - Moves go to a random empty precinct, at no cost
+  - Party identity is fixed; no conversion or generational turnover
+  - One grid of 1,440 households, with no link to county vote shares
+  - A single seeded run, so small differences may be noise
+outro: >-
+  The model leaves out jobs, house prices and family as reasons to move, and it never converts anyone.
+  But it shows that sorted counties do not require strongly partisan movers. Open the model to try your own thresholds.
+link: notebooks.quantie.com/apps/electoral_sorting_schelling.html

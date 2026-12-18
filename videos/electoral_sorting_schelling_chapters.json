@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 20.9
+ },
+ {
+  "name": "Baseline: households content as a 35% minority",
+  "start": 41.0
+ },
+ {
+  "name": "Below the floor (threshold 0.25)",
+  "start": 57.5
+ },
+ {
+  "name": "Preference for a co-partisan majority (threshold 0.5)",
+  "start": 67.2
+ },
+ {
+  "name": "Strong preference (threshold 0.6)",
+  "start": 77.5
+ },
+ {
+  "name": "Gridlock (threshold 0.8)",
+  "start": 87.3
+ },
+ {
+  "name": "Tight housing (density 0.99)",
+  "start": 98.9
+ },
+ {
+  "name": "No empty precincts (density 1.0)",
+  "start": 109.0
+ },
+ {
+  "name": "Limitations",
+  "start": 120.7
+ }
+]
