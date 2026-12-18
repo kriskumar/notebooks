@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 22.4
+ },
+ {
+  "name": "Baseline: 22% AI demand growth",
+  "start": 54.4
+ },
+ {
+  "name": "US Grid Bottleneck",
+  "start": 68.2
+ },
+ {
+  "name": "Slower grid connections only (rate 0.2)",
+  "start": 77.9
+ },
+ {
+  "name": "Double solar investment ($800B)",
+  "start": 89.9
+ },
+ {
+  "name": "Faster cost learning (15%/yr)",
+  "start": 99.0
+ },
+ {
+  "name": "Global Fast Transition",
+  "start": 109.3
+ },
+ {
+  "name": "AI Slowdown (10%/yr demand growth)",
+  "start": 119.8
+ },
+ {
+  "name": "Limitations",
+  "start": 129.4
+ }
+]

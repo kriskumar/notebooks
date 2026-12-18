@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:20.821
+AI agents can do work that enterprises now buy as seat-based software. This model asks how fast traditional SaaS revenue erodes as agents grow more capable and more widely used. It tests how much the pace depends on compute supply, on how capable agents must be before people switch, and on how sticky the incumbents are.
+
+00:00:21.500 --> 00:00:55.585
+The key assumptions. The model starts with fifty million agent users out of five hundred million knowledge workers, three hundred billion dollars of SaaS revenue, and agents that can work on their own for about an hour. Capability grows with compute and has no ceiling. Agents count as ready when they can handle four hour tasks. Adoption follows a Bass curve, held back by readiness and by how much compute is available, and half of AI revenue is reinvested in more compute. SaaS revenue falls as adoption spreads, and nothing replaces it.
+
+00:00:56.200 --> 00:01:15.763
+Baseline: current trajectory. SaaS revenue erodes slowly, then steadily: still two hundred and fifty six billion dollars at year ten, and about a hundred and fifty six billion by year twenty, while agent users grow to about four hundred million. Agents pass the four hour threshold early, in the second year.
+
+00:01:16.400 --> 00:01:25.360
+When does SaaS revenue halve? (run 25 years). Run the model for twenty five years and SaaS revenue halves at about year twenty and a half.
+
+00:01:26.000 --> 00:01:40.933
+Compute constrained. Starve the build-out of compute and availability drops to about forty percent. Users end near two hundred and seventy million, and SaaS keeps about a hundred and ninety one billion dollars. Compute is the biggest brake.
+
+00:01:41.500 --> 00:01:54.449
+Rapid disruption. Faster capability growth, faster word of mouth and faster displacement halve SaaS revenue by about year thirteen, roughly eight years early. It ends near fifty four billion dollars.
+
+00:01:55.100 --> 00:02:08.071
+SaaS resilience. Sticky incumbents keep most of their revenue: SaaS ends near two hundred and forty two billion dollars, even though agent users still reach about three hundred and seventy seven million.
+
+00:02:08.700 --> 00:02:25.767
+High capability threshold (16 hours). Demanding sixteen hour tasks before people switch cuts early readiness by more than half, but exponential capability growth soon closes the gap. SaaS ends at about a hundred and sixty seven billion, close to baseline.
+
+00:02:26.400 --> 00:02:38.453
+No base compute capex (flywheel only). Fund compute only from reinvested AI revenue, and the result barely moves: SaaS ends near a hundred and sixty four billion dollars.
+
+00:02:39.100 --> 00:02:52.177
+Capability grows without limit and incumbents never respond, so read the timing as a property of those rules rather than a forecast. Open the model to try your own compute, adoption and displacement settings.

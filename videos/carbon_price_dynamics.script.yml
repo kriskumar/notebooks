@@ -1,0 +1,49 @@
+# Narration for the carbon price dynamics explainer (model-video skill).
+# Scenario keys must match recipe names in guides/carbon_price_dynamics.json.
+tagline: A system dynamics model of a carbon price, renewable investment, industrial contraction and leakage.
+intro: >-
+  A carbon price cuts emissions in two very different ways. It can pay for renewables that displace fossil power,
+  or it can make domestic industry uncompetitive, so output shrinks or moves abroad. Both lower measured emissions.
+  This model asks which of those loops dominates under different policies, and what a border carbon adjustment changes.
+assumptions:
+  - "Price starts at $30/t and moves with the gap to a 50 Mt target; $1 floor"
+  - Renewables are added in proportion to price and retire over 25 years
+  - "Output contracts once the price passes $40/t"
+  - "Production leaks abroad above $60/t, unless a CBAM covers it"
+  - "Default CBAM: $40, which only fully covers prices up to $40"
+  - Scenarios use a 15-year run with a 0.25-year step
+assumptions_say: >-
+  The key assumptions. The carbon price starts at thirty dollars a tonne and moves with the gap between emissions and a fifty megatonne target,
+  with a one dollar floor. Renewables are built in proportion to the price and retire over twenty five years.
+  Above forty dollars, industry starts to contract, and above sixty dollars production starts to move abroad,
+  unless a border carbon adjustment charges the same price on imports. The default adjustment is forty dollars.
+scenarios:
+  "Baseline: notebook defaults (100 years, 1-year step)": >-
+    Over a century the price cycles rather than settles. It peaks near seventy three dollars in year six, sits on the floor around year twenty,
+    then rebuilds as renewables retire: a slow boom and bust.
+  "Analysis-tab baseline (15 years, 0.25 step)": >-
+    Over fifteen years, the price peaks near sixty eight dollars and ends below seven. Emissions fall from seventy two to about thirty two megatonnes.
+    The forty dollar border adjustment does not stop leakage once the price passes forty.
+  "S1: solar glut": >-
+    Fast renewable investment cuts emissions to about twenty two megatonnes by year seven. The price then collapses to the floor,
+    capacity ages out with no price signal, and emissions drift back to thirty five. Industry is untouched.
+  "S2: industrial collapse (no CBAM)": >-
+    Weak investment and costly carbon push the price to about eighty two dollars. Output falls by about a third,
+    and leakage abroad does about five times as much damage as cost contraction.
+  "S2 with a full CBAM ($120)": >-
+    A full border adjustment removes leakage, and output only dips to about eighty eight.
+    The price runs higher and emissions end higher, because less industry leaves.
+  "S2 with the default $40 CBAM": >-
+    The default forty dollar adjustment only partly helps once the price runs into the eighties: output still falls to about seventy three.
+  "Baseline with an $80 CBAM": >-
+    A border adjustment above the peak price removes leakage entirely. Output never falls below about ninety eight.
+limitations:
+  - One region; leaked output disappears and its emissions abroad aren't counted
+  - Reduced-form price rule, not a cap-and-trade market
+  - Investment responds to today's price only; no learning curve
+  - Results depend on the Euler step
+  - Illustrative parameters, not calibrated to the EU ETS
+outro: >-
+  The model has one region and a simple price rule, so read it as a map of which loop wins, not a forecast for any real market.
+  Open the model to try your own price sensitivity and border adjustment.
+link: notebooks.quantie.com/apps/carbon_price_dynamics.html

@@ -1,0 +1,44 @@
+# Narration for the mortgage rate shock contagion explainer (model-video skill).
+# Scenario keys must match recipe names in guides/mortgage_rate_shock_contagion.json.
+tagline: An agent-based model of payment stress spreading through a network of 800 households.
+intro: >-
+  Fixed-rate mortgages do not remove rate risk. They change how fast payment stress passes from one household to the next.
+  Under variable rates a hike hits every borrower at once; under fixed rates it reaches only households that reset or refinance.
+  This model asks whether that slower transmission changes the size of a housing stress episode, or only its timing.
+assumptions:
+  - 800 households on a scale-free network, 8 links each on average
+  - "Transmission beta 0.18 per link per month: a variable-rate regime"
+  - Lower beta stands in for a fixed-rate regime
+  - "Cure rate gamma 0.06 per month: refinancing and forbearance"
+  - 8 households start stressed; 120 months; fixed seed
+assumptions_say: >-
+  The key assumptions. Eight hundred households sit on a network of financial links. A few hubs have many links and most have few.
+  Each month a stressed household passes stress to each linked neighbour with some probability, called beta.
+  A high beta stands in for a variable rate system, and a lower beta for a fixed rate one.
+  Households cure through refinancing or forbearance at a rate called gamma. Eight households start in stress, and the run lasts ten years.
+scenarios:
+  "Baseline: variable-rate transmission": >-
+    Under variable rates almost everyone is hit. Stress peaks at six hundred and thirty seven households in month seven,
+    and nearly all eight hundred go through it.
+  "Half the transmission (beta 0.09)": >-
+    Halving transmission mostly delays the episode. The peak falls only to five hundred and forty three, and ninety nine percent are still hit.
+  "Mostly fixed-rate (beta 0.03)": >-
+    Only a much lower transmission rate shrinks the total. The episode is flatter and longer: a peak of two hundred and seventy three, and eighty six percent hit.
+  "beta/gamma below 1 still cascades (beta 0.01)": >-
+    The textbook rule says a cascade needs beta over gamma above one. Here it is well below one, yet forty three percent of households are hit,
+    because hub households pass stress to dozens of neighbours.
+  "Cure policy alone (gamma 0.20)": >-
+    Faster cures alone cut the peak to about four hundred and forty, but ninety eight percent are still hit.
+  "Fixed rates plus cure policy (beta 0.02, gamma 0.15)": >-
+    Fixed rates and cure policy together stop the cascade. Stress never spreads beyond the seeds: a peak of nine households.
+  "Sparse financial links (2 per household)": >-
+    With fewer links per household, the same transmission still reaches seventy two percent, with a peak of about three hundred and seventeen.
+limitations:
+  - Stress spreads only through links; no common shock, house prices or banks
+  - One beta stands in for the whole mortgage regime
+  - Cured households are immune, so repeated rate cycles aren't modelled
+  - The attack rate understates the total when stress is still spreading at the end
+outro: >-
+  Stress here spreads only through household links, with no common shock or house prices, so read the results as how network structure shapes contagion.
+  Open the model to try your own transmission and cure rates.
+link: notebooks.quantie.com/apps/mortgage_rate_shock_contagion.html

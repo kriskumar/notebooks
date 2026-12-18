@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:23.083
+Fixed-rate mortgages do not remove rate risk. They change how fast payment stress passes from one household to the next. Under variable rates a hike hits every borrower at once; under fixed rates it reaches only households that reset or refinance. This model asks whether that slower transmission changes the size of a housing stress episode, or only its timing.
+
+00:00:23.700 --> 00:00:49.172
+The key assumptions. Eight hundred households sit on a network of financial links. A few hubs have many links and most have few. Each month a stressed household passes stress to each linked neighbour with some probability, called beta. A high beta stands in for a variable rate system, and a lower beta for a fixed rate one. Households cure through refinancing or forbearance at a rate called gamma. Eight households start in stress, and the run lasts ten years.
+
+00:00:49.900 --> 00:01:02.167
+Baseline: variable-rate transmission. Under variable rates almost everyone is hit. Stress peaks at six hundred and thirty seven households in month seven, and nearly all eight hundred go through it.
+
+00:01:02.800 --> 00:01:15.003
+Half the transmission (beta 0.09). Halving transmission mostly delays the episode. The peak falls only to five hundred and forty three, and ninety nine percent are still hit.
+
+00:01:15.600 --> 00:01:28.507
+Mostly fixed-rate (beta 0.03). Only a much lower transmission rate shrinks the total. The episode is flatter and longer: a peak of two hundred and seventy three, and eighty six percent hit.
+
+00:01:29.100 --> 00:01:46.743
+beta/gamma below 1 still cascades (beta 0.01). The textbook rule says a cascade needs beta over gamma above one. Here it is well below one, yet forty three percent of households are hit, because hub households pass stress to dozens of neighbours.
+
+00:01:47.400 --> 00:01:56.744
+Cure policy alone (gamma 0.20). Faster cures alone cut the peak to about four hundred and forty, but ninety eight percent are still hit.
+
+00:01:57.400 --> 00:02:11.395
+Fixed rates plus cure policy (beta 0.02, gamma 0.15). Fixed rates and cure policy together stop the cascade. Stress never spreads beyond the seeds: a peak of nine households.
+
+00:02:12.000 --> 00:02:22.859
+Sparse financial links (2 per household). With fewer links per household, the same transmission still reaches seventy two percent, with a peak of about three hundred and seventeen.
+
+00:02:23.500 --> 00:02:36.812
+Stress here spreads only through household links, with no common shock or house prices, so read the results as how network structure shapes contagion. Open the model to try your own transmission and cure rates.

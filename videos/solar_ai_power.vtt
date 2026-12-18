@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:21.760
+AI data centres are adding electricity demand faster than any load in decades. Solar is the cheapest new generation, but new projects wait in long grid connection queues. This model runs the race between solar plus storage and data centre demand, and asks when clean output stops covering that demand, and which lever buys the most time.
+
+00:00:22.400 --> 00:00:53.733
+The key assumptions. Data centre demand starts at fifty gigawatts and grows twenty two percent a year. Solar costs a dollar a watt and gets ten percent cheaper every year. Four hundred billion dollars a year of solar investment enters a grid queue, where projects wait about two years. Fifty billion a year goes into batteries. At the start, clean output covers data centre demand more than twelve times over. The headline number is that ratio: below one, fossil plants have to fill the gap.
+
+00:00:54.400 --> 00:01:07.627
+Baseline: 22% AI demand growth. Solar's twelve times head start lasts about twenty four years. The ratio drops below one by year twenty five, and ends near one half at year thirty.
+
+00:01:08.200 --> 00:01:17.203
+US Grid Bottleneck. Slow connections, less investment and faster demand pull the crossover forward by about ten years, to year fifteen.
+
+00:01:17.900 --> 00:01:29.249
+Slower grid connections only (rate 0.2). Slowing connections on their own doubles the queue but costs less than two years. Exponential demand swamps a fixed delay.
+
+00:01:29.900 --> 00:01:38.348
+Double solar investment ($800B). Doubling investment is just enough: the ratio ends at about one at year thirty.
+
+00:01:39.000 --> 00:01:48.664
+Faster cost learning (15%/yr). Faster cost declines beat more money. With the original budget, the ratio ends near one point six.
+
+00:01:49.300 --> 00:01:59.263
+Global Fast Transition. Double solar, four times the storage and faster learning together keep solar well ahead: the ratio is still above three at year thirty.
+
+00:01:59.800 --> 00:02:08.739
+AI Slowdown (10%/yr demand growth). At ten percent demand growth the race is a non-event. The ratio stays near fifteen.
+
+00:02:09.400 --> 00:02:22.584
+Demand compounds far beyond today's world capacity, and the ratio ignores night time and transmission, so read the timing and the ranking of levers, not the gigawatts. Open the model to run your own race.

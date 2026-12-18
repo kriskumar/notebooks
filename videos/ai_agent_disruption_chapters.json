@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 21.5
+ },
+ {
+  "name": "Baseline: current trajectory",
+  "start": 56.2
+ },
+ {
+  "name": "When does SaaS revenue halve? (run 25 years)",
+  "start": 76.4
+ },
+ {
+  "name": "Compute constrained",
+  "start": 86.0
+ },
+ {
+  "name": "Rapid disruption",
+  "start": 101.5
+ },
+ {
+  "name": "SaaS resilience",
+  "start": 115.1
+ },
+ {
+  "name": "High capability threshold (16 hours)",
+  "start": 128.7
+ },
+ {
+  "name": "No base compute capex (flywheel only)",
+  "start": 146.4
+ },
+ {
+  "name": "Limitations",
+  "start": 159.1
+ }
+]

@@ -42,8 +42,8 @@
     "results.saas_revenue": [154.0, 158.5],
     "results.saas_revenue@10": [253.0, 259.0],
     "results.agent_users": [397.0, 409.0],
-    "results.task_horizon@1.25": [3.75, 3.9],
-    "results.task_horizon@1.5": [4.95, 5.12]
+    "results.capability_readiness@1.25": [0.484, 0.494],
+    "results.capability_readiness@1.5": [0.553, 0.561]
    },
    "observe": ["results.saas_revenue@5", "results.ai_revenue", "results.compute_availability:min"],
    "plot": ["results.saas_revenue", "results.agent_users", "results.ai_revenue"]

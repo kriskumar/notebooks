@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 26.2
+ },
+ {
+  "name": "Baseline: the article's 15-year projection",
+  "start": 64.5
+ },
+ {
+  "name": "Baseline, full 100-year run",
+  "start": 86.0
+ },
+ {
+  "name": "Aggressive EV adoption",
+  "start": 102.8
+ },
+ {
+  "name": "Higher investment response",
+  "start": 113.0
+ },
+ {
+  "name": "Lower field decline (3%)",
+  "start": 126.8
+ },
+ {
+  "name": "Realistic EV displacement (0.03 b/d per EV)",
+  "start": 139.1
+ },
+ {
+  "name": "Every lever at once",
+  "start": 155.2
+ },
+ {
+  "name": "Limitations",
+  "start": 166.4
+ }
+]

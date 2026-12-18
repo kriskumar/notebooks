@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 23.7
+ },
+ {
+  "name": "Baseline: variable-rate transmission",
+  "start": 49.9
+ },
+ {
+  "name": "Half the transmission (beta 0.09)",
+  "start": 62.8
+ },
+ {
+  "name": "Mostly fixed-rate (beta 0.03)",
+  "start": 75.6
+ },
+ {
+  "name": "beta/gamma below 1 still cascades (beta 0.01)",
+  "start": 89.1
+ },
+ {
+  "name": "Cure policy alone (gamma 0.20)",
+  "start": 107.4
+ },
+ {
+  "name": "Fixed rates plus cure policy (beta 0.02, gamma 0.15)",
+  "start": 117.4
+ },
+ {
+  "name": "Sparse financial links (2 per household)",
+  "start": 132.0
+ },
+ {
+  "name": "Limitations",
+  "start": 143.5
+ }
+]

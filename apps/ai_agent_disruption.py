@@ -223,7 +223,7 @@ def parameter_controls(mo):
 def chart_controls(mo):
     stock_selector = mo.ui.multiselect(
         options={"Task Horizon (hours)": "task_horizon", "Agent Users (million)": "agent_users", "Saas Revenue ($B/yr)": "saas_revenue", "Gpu Compute (units)": "gpu_compute"},
-        value=["Task Horizon (hours)", "Agent Users (million)", "Saas Revenue ($B/yr)", "Gpu Compute (units)"],
+        value=["Agent Users (million)", "Saas Revenue ($B/yr)", "Gpu Compute (units)"],
         label="Stock variables",
     )
     flow_selector = mo.ui.multiselect(

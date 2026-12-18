@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 22.4
+ },
+ {
+  "name": "Baseline: notebook defaults (100 years, 1-year step)",
+  "start": 49.8
+ },
+ {
+  "name": "Analysis-tab baseline (15 years, 0.25 step)",
+  "start": 67.1
+ },
+ {
+  "name": "S1: solar glut",
+  "start": 86.7
+ },
+ {
+  "name": "S2: industrial collapse (no CBAM)",
+  "start": 104.2
+ },
+ {
+  "name": "S2 with a full CBAM ($120)",
+  "start": 119.7
+ },
+ {
+  "name": "S2 with the default $40 CBAM",
+  "start": 134.0
+ },
+ {
+  "name": "Baseline with an $80 CBAM",
+  "start": 146.2
+ },
+ {
+  "name": "Limitations",
+  "start": 156.6
+ }
+]

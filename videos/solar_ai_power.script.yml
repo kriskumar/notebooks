@@ -1,0 +1,46 @@
+# Narration for the solar vs AI power explainer (model-video skill).
+# Scenario keys must match recipe names in guides/solar_ai_power.json.
+tagline: A system dynamics model of solar and storage racing data-centre demand growing 22% a year.
+intro: >-
+  AI data centres are adding electricity demand faster than any load in decades. Solar is the cheapest new generation,
+  but new projects wait in long grid connection queues. This model runs the race between solar plus storage
+  and data centre demand, and asks when clean output stops covering that demand, and which lever buys the most time.
+assumptions:
+  - Data-centre demand starts at 50 GW and grows 22%/yr
+  - "Solar cost starts at $1.00/W and falls 10%/yr with time"
+  - "$400B/yr of solar investment enters a grid queue; average wait 2 years"
+  - 2,300 GW of solar at a 25% capacity factor, 30-year life
+  - "$50B/yr of storage at a fixed cost"
+  - "Starting clean-to-demand ratio: 12.4"
+assumptions_say: >-
+  The key assumptions. Data centre demand starts at fifty gigawatts and grows twenty two percent a year.
+  Solar costs a dollar a watt and gets ten percent cheaper every year. Four hundred billion dollars a year of solar investment
+  enters a grid queue, where projects wait about two years. Fifty billion a year goes into batteries.
+  At the start, clean output covers data centre demand more than twelve times over. The headline number is that ratio:
+  below one, fossil plants have to fill the gap.
+scenarios:
+  "Baseline: 22% AI demand growth": >-
+    Solar's twelve times head start lasts about twenty four years. The ratio drops below one by year twenty five,
+    and ends near one half at year thirty.
+  "US Grid Bottleneck": >-
+    Slow connections, less investment and faster demand pull the crossover forward by about ten years, to year fifteen.
+  "Slower grid connections only (rate 0.2)": >-
+    Slowing connections on their own doubles the queue but costs less than two years. Exponential demand swamps a fixed delay.
+  "Double solar investment ($800B)": >-
+    Doubling investment is just enough: the ratio ends at about one at year thirty.
+  "Faster cost learning (15%/yr)": >-
+    Faster cost declines beat more money. With the original budget, the ratio ends near one point six.
+  "Global Fast Transition": >-
+    Double solar, four times the storage and faster learning together keep solar well ahead: the ratio is still above three at year thirty.
+  "AI Slowdown (10%/yr demand growth)": >-
+    At ten percent demand growth the race is a non-event. The ratio stays near fifteen.
+limitations:
+  - "Demand compounds to 26,200 GW: late values are a stress test"
+  - No hourly matching, night-time gap or transmission limits
+  - Investment ignores returns; costs fall with time, not volume
+  - Solar serves only data-centre load
+  - Illustrative parameters; read timing and comparisons, not GW levels
+outro: >-
+  Demand compounds far beyond today's world capacity, and the ratio ignores night time and transmission, so read the timing and the ranking of levers, not the gigawatts.
+  Open the model to run your own race.
+link: notebooks.quantie.com/apps/solar_ai_power.html

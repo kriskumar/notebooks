@@ -1,0 +1,49 @@
+# Narration for the structural oil shortage explainer (model-video skill).
+# Scenario keys must match recipe names in guides/structural_oil_supply_shortage.json.
+tagline: A system dynamics model of field decline, investment and EVs, and the oil price their imbalance implies.
+intro: >-
+  Consensus forecasts have oil demand peaking in the mid twenty thirties as electric vehicles spread.
+  A competing view says the real risk runs the other way: natural field decline is underestimated, so the danger is a supply shortage, not a demand peak.
+  This model asks whether investment and EV adoption can offset a five percent annual decline while demand keeps growing,
+  and what oil price that imbalance implies.
+assumptions:
+  - Capacity starts at 107M b/d and loses 5%/yr to field decline
+  - "New capacity responds to (price − $65 breakeven), instantly, with no lead time"
+  - "At $75: +0.19M b/d of investment vs 5.35M b/d of decline"
+  - Base demand grows 0.9%/yr and does not respond to price
+  - "EV fleet grows 12M/yr; each EV displaces only 0.0014 b/d"
+  - "Price = $75 × (1 + 2.5 × gap / capacity), no ceiling"
+assumptions_say: >-
+  The key assumptions. Supply capacity starts at a hundred and seven million barrels a day and loses five percent a year to field decline.
+  New capacity responds to the gap between price and a sixty five dollar breakeven. At the starting price of seventy five dollars,
+  investment adds less than a fifth of a million barrels a day against more than five million of decline,
+  so the model starts far from balance. Demand grows just under one percent a year and does not respond to price.
+  The EV fleet grows twelve million cars a year, but each displaces very little oil. Price rises with the shortage, with no ceiling.
+scenarios:
+  "Baseline: the article's 15-year projection": >-
+    By year fifteen capacity has fallen to about sixty three million barrels a day while demand has risen to a hundred and twenty two.
+    The gap is nearly fifty nine million barrels a day and oil is near two hundred and fifty dollars. EVs displace less than half a million barrels a day.
+  "Baseline, full 100-year run": >-
+    Run it for a century and capacity bottoms near fifty nine million barrels a day, then recovers to about eighty four.
+    But demand compounds to two hundred and fifty nine, so oil ends near four hundred and sixty dollars.
+  "Aggressive EV adoption": >-
+    More than doubling the EV fleet, to nearly six hundred million cars, lowers the year fifteen price by only about a dollar.
+  "Higher investment response": >-
+    Doubling the investment response with a lower breakeven holds capacity near seventy seven million barrels a day,
+    and cuts the year fifteen price to about a hundred and eighty five dollars.
+  "Lower field decline (3%)": >-
+    A three percent decline rate does about as much: oil is near a hundred and eighty two dollars at year fifteen. The supply side is where the leverage is.
+  "Realistic EV displacement (0.03 b/d per EV)": >-
+    With a realistic displacement per car, EVs remove over five million barrels a day by year fifteen, yet oil is still near two hundred and thirty eight dollars.
+  "Every lever at once": >-
+    Pull every lever together and the shortage shrinks but does not close: a gap of about twenty one million barrels a day and oil near a hundred and twenty two dollars.
+limitations:
+  - No price elasticity of demand, so shortages persist instead of being rationed
+  - Investment responds instantly and linearly to price; no lead times or OPEC spare capacity
+  - The peak-demand sliders are labels only; no equation uses them
+  - Default per-EV displacement understates the EV channel
+  - Single global market, no inventories
+outro: >-
+  The shortage is largely built into the starting point, and demand never responds to price, so read the dollar levels as a stress test.
+  The ranking of levers is the useful part. Open the model to try your own decline, investment and EV settings.
+link: notebooks.quantie.com/apps/structural_oil_supply_shortage.html
