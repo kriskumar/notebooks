@@ -1,0 +1,273 @@
+{
+ "title": "Medicare for All: health spending, jobs, GDP and the federal debt",
+ "motivation": "A single-payer switch changes four things at once: patients stop paying at the point of care, providers are paid administered rates, insurer and billing overhead shrinks, and the federal government takes over most health spending. Each sets off feedback. Cheaper care raises demand, but doctors and beds can't grow fast enough, so **waits** ration it. Lower payment rates squeeze **hospital margins** and can close beds. Federal outlays must be financed with **taxes or debt**, and debt feeds back through interest rates.\n\nThis model (built by SD Lab from a researched question, every constant tied to a cited source) runs those loops for 20 years from 2026 and compares each setting with the **same economy without the policy** (dashed lines in the key outputs).",
+ "assumptions": [
+  "Ending cost-sharing raises demand for care by **20%**, but only about **8%** spare capacity exists, so waits absorb the rest.",
+  "Providers are paid **51%** of commercial rates by default (the current blend of Medicare, Medicaid and commercial payers is about 62%).",
+  "Administrative cost falls from **23%** to **15%** of health spending, and drug prices are cut **30%**, phasing in over about **3 years**.",
+  "Half of the new federal health cost is financed by **taxes** and half by **borrowing**. Interest on the debt reprices slowly toward a rate that rises with debt/GDP.",
+  "New doctors take **7 years** to train. Residency entries can grow at most **15%** above today's.",
+  "About **1.75 million** insurance and billing jobs disappear. Displaced workers are re-employed over a few years, and some leave the labor force."
+ ],
+ "results": "1. **Health spending falls below the no-policy path within about a year** and stays about 20% lower: **$8.6T vs $11.1T** a year by year 20. This saving is larger than most published estimates; see the limitations.\n2. **Waits ration the demand surge.** The wait for a new-patient visit jumps from **31 to about 44 days** within a year and doesn't come back down, because the training pipeline and the residency cap move too slowly.\n3. **Health-sector jobs fall from 17.75 to about 16.0 million** as insurance and billing jobs go and clinical jobs stay flat.\n4. **Financing decides the debt.** Fully tax-financed, debt at year 20 is **$69T**, slightly below the **$72T** without the policy. Fully deficit-financed, it is **$150T**, and the interest rate on the debt reaches about **7%**.\n5. **The payment rate decides the health sector.** At 80% of commercial rates, hospitals expand and waits ease, but health spending ends **above** the no-policy path ($13.8T). At 40%, beds fall by **30%**, waits reach **59 days** and health employment drops to **14.3 million**.",
+ "limitations": [
+  "GDP rises in every M4A run mostly because household savings become a permanent boost to consumer demand, with no monetary or price offset. Don't read the GDP gain as a finding.",
+  "The health-spending saving (about 21% in the long run) is larger than the range the model's own sources give (CBO roughly -12% to +5%, PERI about -10% to -12%).",
+  "Debt/GDP passes about 133% (the edge of the interest-rate evidence) around year 7 in the default run. Later debt numbers signal an unsustainable path, not a forecast.",
+  "Clinical employment does not rise with extra volume, and physician retirement does not respond to margins.",
+  "A national aggregate: no states, no income distribution, no regional hospital closures, no political reversal."
+ ],
+ "metric_labels": {
+  "results.national_health_expenditure@10": "health spending ($T/yr) at year 10",
+  "results.national_health_expenditure@20": "health spending ($T/yr) at year 20",
+  "results.patient_wait_time@5": "days to a new-patient visit at year 5",
+  "results.health_sector_employment@20": "health-sector jobs (millions) at year 20",
+  "results.hospital_bed_capacity@20": "staffed hospital beds (thousands) at year 20",
+  "results.federal_debt@20": "federal debt ($T) at year 20",
+  "results.patient_wait_time@10": "days to a new-patient visit at year 10",
+  "results.federal_debt@10": "federal debt ($T) at year 10",
+  "results.patient_wait_time@20": "days to a new-patient visit at year 20",
+  "results.national_health_expenditure@2.5": "health spending ($T/yr) at year 2.5",
+  "results.health_sector_employment@2.5": "health-sector jobs (millions) at year 2.5"
+ },
+ "recipes": [
+  {
+   "name": "Medicare for All as built",
+   "settings": {},
+   "expect": "Health spending is $6.45T at year 10 vs $8.15T without the policy. Waits jump to about 43 days, health jobs settle near 16.0M, beds fall to 848k and debt reaches $107T by year 20.",
+   "check": {
+    "results.national_health_expenditure@10": [
+     6.322,
+     6.58
+    ],
+    "results.national_health_expenditure@20": [
+     8.408,
+     8.752
+    ],
+    "results.patient_wait_time@5": [
+     42.525,
+     44.261
+    ],
+    "results.health_sector_employment@20": [
+     15.727,
+     16.369
+    ],
+    "results.hospital_bed_capacity@20": [
+     831.138,
+     865.062
+    ],
+    "results.federal_debt@20": [
+     104.501,
+     108.767
+    ]
+   },
+   "observe": [
+    "results.real_gdp"
+   ],
+   "plot": [
+    "results.national_health_expenditure",
+    "results.federal_debt"
+   ]
+  },
+  {
+   "name": "No Medicare for All (the counterfactual)",
+   "settings": {
+    "m4a_policy_switch": 0.0
+   },
+   "expect": "Without the policy, health spending grows to $11.1T a year by year 20, waits stay at 31 days, health jobs stay at 17.75M and debt reaches $72T.",
+   "check": {
+    "results.national_health_expenditure@20": [
+     10.844,
+     11.286
+    ],
+    "results.patient_wait_time@10": [
+     30.38,
+     31.62
+    ],
+    "results.health_sector_employment@20": [
+     17.395,
+     18.105
+    ],
+    "results.federal_debt@20": [
+     70.325,
+     73.195
+    ]
+   },
+   "observe": [],
+   "plot": [
+    "results.national_health_expenditure",
+    "results.federal_debt"
+   ]
+  },
+  {
+   "name": "Fully tax-financed",
+   "settings": {
+    "financing_mix_payroll_tax_income_tax_deficit": 1.0
+   },
+   "expect": "Debt at year 20 is $69T, slightly below the $72T without the policy. The health-sector results are unchanged.",
+   "check": {
+    "results.federal_debt@20": [
+     67.763,
+     70.529
+    ],
+    "results.federal_debt@10": [
+     44.427,
+     46.241
+    ],
+    "results.national_health_expenditure@20": [
+     8.408,
+     8.752
+    ]
+   },
+   "observe": [
+    "results.real_gdp"
+   ],
+   "plot": [
+    "results.federal_debt",
+    "results.national_health_expenditure"
+   ]
+  },
+  {
+   "name": "Fully deficit-financed",
+   "settings": {
+    "financing_mix_payroll_tax_income_tax_deficit": 0.0
+   },
+   "expect": "Debt doubles past the as-built run to $150T by year 20 as interest compounds. The health-sector results are unchanged.",
+   "check": {
+    "results.federal_debt@10": [
+     71.314,
+     74.224
+    ],
+    "results.federal_debt@20": [
+     147.147,
+     153.153
+    ]
+   },
+   "observe": [
+    "results.real_gdp"
+   ],
+   "plot": [
+    "results.federal_debt"
+   ]
+  },
+  {
+   "name": "Pay providers 80% of commercial rates",
+   "settings": {
+    "medicare_reimbursement_rate_relative_to_commercial": 0.8
+   },
+   "expect": "Hospitals expand to about 1,050k beds and waits ease to 36 days, but health spending ends above the no-policy path at $13.8T and debt reaches $153T.",
+   "check": {
+    "results.national_health_expenditure@20": [
+     13.498,
+     14.048
+    ],
+    "results.hospital_bed_capacity@20": [
+     1028.78,
+     1070.772
+    ],
+    "results.patient_wait_time@20": [
+     35.74,
+     37.198
+    ],
+    "results.health_sector_employment@20": [
+     17.122,
+     17.82
+    ],
+    "results.federal_debt@20": [
+     149.77,
+     155.884
+    ]
+   },
+   "observe": [],
+   "plot": [
+    "results.national_health_expenditure",
+    "results.hospital_bed_capacity"
+   ]
+  },
+  {
+   "name": "Pay providers 40% of commercial rates",
+   "settings": {
+    "medicare_reimbursement_rate_relative_to_commercial": 0.4
+   },
+   "expect": "Health spending falls to $6.0T, but negative margins close beds to 634k (-30%), waits reach 59 days and health jobs fall to 14.3M.",
+   "check": {
+    "results.national_health_expenditure@20": [
+     5.883,
+     6.123
+    ],
+    "results.hospital_bed_capacity@20": [
+     621.758,
+     647.136
+    ],
+    "results.patient_wait_time@20": [
+     58.094,
+     60.466
+    ],
+    "results.health_sector_employment@20": [
+     14.01,
+     14.582
+    ],
+    "results.federal_debt@20": [
+     87.052,
+     90.606
+    ]
+   },
+   "observe": [],
+   "plot": [
+    "results.hospital_bed_capacity",
+    "results.patient_wait_time"
+   ]
+  },
+  {
+   "name": "Switch in one year instead of three",
+   "settings": {
+    "policy_phase_in_time": 1.0
+   },
+   "expect": "Savings arrive sooner (health spending $5.21T at year 2.5 vs $5.87T), but job losses are front-loaded: health jobs fall to 16.1M by year 2.5.",
+   "check": {
+    "results.national_health_expenditure@2.5": [
+     5.109,
+     5.317
+    ],
+    "results.health_sector_employment@2.5": [
+     15.82,
+     16.466
+    ],
+    "results.federal_debt@20": [
+     99.623,
+     103.689
+    ]
+   },
+   "observe": [],
+   "plot": [
+    "results.health_sector_employment",
+    "results.national_health_expenditure"
+   ]
+  },
+  {
+   "name": "Expand residency slots by 40%",
+   "settings": {
+    "medical_school_and_residency_slot_policy": 0.4
+   },
+   "expect": "More training slots barely move the queue within 20 years: the wait is still 43.5 days at year 20, because new doctors take seven years to arrive.",
+   "check": {
+    "results.patient_wait_time@20": [
+     42.64,
+     44.38
+    ],
+    "results.patient_wait_time@10": [
+     41.896,
+     43.606
+    ],
+    "results.health_sector_employment@20": [
+     15.92,
+     16.57
+    ]
+   },
+   "observe": [],
+   "plot": [
+    "results.patient_wait_time"
+   ]
+  }
+ ]
+}

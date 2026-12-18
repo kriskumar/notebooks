@@ -1,0 +1,59 @@
+# Narration for the Medicare for All explainer (model-video skill).
+# Scenario keys must match recipe names in guides/medicare_for_all.json.
+tagline: A 20-year system dynamics model of a single-payer switch, compared with the same economy without it.
+intro: >-
+  Medicare for All changes four things at once. Patients stop paying at the point of care,
+  providers are paid administered rates, insurance overhead shrinks, and Washington takes over most health spending.
+  Each one sets off feedback: on waiting times, hospital margins, jobs, and the federal debt.
+  This model, built by SD Lab from cited research, runs those loops for twenty years from twenty twenty six,
+  and every chart compares the policy, the solid line, with no policy, the dashed line.
+assumptions:
+  - Free care raises demand 20%, but only ~8% spare capacity exists
+  - Providers paid 51% of commercial rates (today's blend is about 62%)
+  - Admin cost falls from 23% to 15% of spending; drug prices cut 30%
+  - Half the new federal cost is taxed, half borrowed
+  - New doctors take 7 years to train; residency growth capped at 15%
+  - 1.75 million insurance and billing jobs go away
+assumptions_say: >-
+  The key assumptions. Ending cost-sharing raises demand for care by twenty percent, but there is only about eight percent spare capacity.
+  Providers are paid fifty one percent of commercial rates, against about sixty two percent for today's mix of payers.
+  Administrative cost falls from twenty three to fifteen percent of spending, and drug prices are cut by thirty percent.
+  Half of the new federal cost is paid with taxes and half with borrowing.
+  New doctors take seven years to train, and about one point seven five million insurance and billing jobs go away.
+scenarios:
+  "Medicare for All as built": >-
+    Health spending dips below the no-policy path within a year: six point four five trillion dollars at year ten, against eight point one five without it.
+    But waits do the rationing. The wait for a new patient visit jumps from thirty one to about forty three days and stays there,
+    health jobs settle near sixteen million, and with half the cost borrowed, the debt reaches a hundred and seven trillion by year twenty.
+  "No Medicare for All (the counterfactual)": >-
+    Turn the policy off and you get the dashed lines: health spending climbs to eleven trillion dollars a year, waits stay at thirty one days,
+    and the debt still reaches seventy two trillion, because the baseline budget is already in deficit.
+  "Fully tax-financed": >-
+    Pay for it entirely with taxes and the debt at year twenty is sixty nine trillion, slightly below the no-policy path,
+    because the health savings now reach the budget. Nothing changes inside the health sector.
+  "Fully deficit-financed": >-
+    Borrow all of it instead and the debt reaches a hundred and fifty trillion dollars by year twenty.
+    Interest compounds on interest, and the rate on the debt climbs to about seven percent. The financing choice, not the health system, decides the fiscal outcome.
+  "Pay providers 80% of commercial rates": >-
+    Pay closer to commercial rates and hospitals expand to about one point oh five million beds, and waits ease to thirty six days.
+    But health spending ends at thirteen point eight trillion, above the no-policy path, and the debt reaches a hundred and fifty three trillion.
+  "Pay providers 40% of commercial rates": >-
+    Squeeze rates to forty percent and spending falls to six trillion, but margins turn negative.
+    Hospitals close almost a third of their beds, waits reach fifty nine days, and health employment falls to about fourteen point three million.
+  "Switch in one year instead of three": >-
+    A one-year switch brings the savings forward, five point two trillion at year two and a half instead of five point nine,
+    but the job losses are front-loaded too, with health-sector employment down to about sixteen point one million by then.
+  "Expand residency slots by 40%": >-
+    Training forty percent more doctors barely moves the queue. The wait is still forty three and a half days at year twenty,
+    because each new doctor takes seven years to arrive.
+skip: []
+limitations:
+  - The GDP gain comes from a permanent demand boost with no monetary offset — not a finding
+  - Spending saving (~21%) exceeds published estimates (CBO, PERI ~10-12%)
+  - Debt beyond ~133% of GDP is a warning signal, not a forecast
+  - Clinical jobs don't grow with volume; no states, no income distribution
+outro: >-
+  Read the GDP line with care: the model's gain comes from a demand boost with no monetary offset, and its health savings run larger than published estimates.
+  The robust lessons are about trade-offs: the payment rate sets the health sector's fate, and the financing mix sets the debt's.
+  Open the model to try your own mix.
+link: notebooks.quantie.com/apps/medicare_for_all.html

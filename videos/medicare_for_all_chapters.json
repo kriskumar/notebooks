@@ -1,0 +1,46 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 31.8
+ },
+ {
+  "name": "Medicare for All as built",
+  "start": 67.0
+ },
+ {
+  "name": "No Medicare for All (the counterfactual)",
+  "start": 92.8
+ },
+ {
+  "name": "Fully tax-financed",
+  "start": 110.3
+ },
+ {
+  "name": "Fully deficit-financed",
+  "start": 125.6
+ },
+ {
+  "name": "Pay providers 80% of commercial rates",
+  "start": 143.8
+ },
+ {
+  "name": "Pay providers 40% of commercial rates",
+  "start": 163.9
+ },
+ {
+  "name": "Switch in one year instead of three",
+  "start": 182.2
+ },
+ {
+  "name": "Expand residency slots by 40%",
+  "start": 199.7
+ },
+ {
+  "name": "Limitations",
+  "start": 213.7
+ }
+]
