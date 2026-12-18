@@ -1,0 +1,52 @@
+# Narration for the AI capex dynamics explainer (model-video skill).
+# Scenario keys must match recipe names in guides/ai_capex_dynamics.json.
+tagline: A system dynamics model of Big Tech's AI spending, the jobs it displaces, and whether the returns arrive in time.
+intro: >-
+  Big Tech is spending heavily on AI infrastructure on the strength of high valuations,
+  while the returns arrive several years later. The same infrastructure also displaces some of the tech workers
+  whose activity generates AI revenue. This model asks whether revenue can peak and then decline
+  even as infrastructure keeps growing, and what has to be true for the investment to pay off.
+assumptions:
+  - "Start: $500B of AI infrastructure, a $15T market cap and 6M tech workers"
+  - Capex of $200B/yr, scaled by market cap, deploys with a 4-year lag
+  - AI revenue = infrastructure × 15%/yr × the tech employment ratio
+  - Investors expect a 20% ROI; market cap moves with the gap to actual ROI
+  - Hiring adds 5%/yr; displacement removes workers in proportion to infrastructure
+assumptions_say: >-
+  The key assumptions. The model starts with five hundred billion dollars of AI infrastructure,
+  a fifteen trillion dollar market cap and six million tech workers.
+  Capex of two hundred billion a year deploys with a four year lag.
+  AI revenue is infrastructure times a fifteen percent yield, scaled by how many tech workers remain.
+  Investors expect a twenty percent return, and market cap moves with the gap between actual and expected returns.
+  Hiring adds five percent a year, while each dollar of infrastructure displaces workers.
+scenarios:
+  "Baseline: current trajectory": >-
+    AI revenue peaks at about eighty seven billion dollars in year four, then collapses as tech employment
+    falls to about two hundred thousand by year ten. Market cap slides from fifteen trillion to about six.
+  "Capex arms race": >-
+    Doubling capex doubles infrastructure, to about two trillion dollars, and lifts peak revenue to about a hundred and eight billion.
+    But market cap never rises above fifteen trillion, so there is no bubble, only a slower decline.
+  "Rapid displacement": >-
+    With faster displacement and slower hiring, revenue never rises above its starting seventy five billion,
+    tech employment is gone by year six, and market cap ends near five point one trillion.
+  "Soft landing": >-
+    A higher revenue yield, a shorter lag and half the displacement lift revenue to about two hundred and forty four billion
+    and market cap to sixteen point seven trillion. But employment still runs out by year twenty, so this only delays the collapse.
+  "Low displacement (0.0003)": >-
+    Cut displacement to less than a third of the baseline and hiring outpaces it: employment ends at six point seven million.
+    Market cap still drifts down to about twelve point four trillion, because returns stay below the twenty percent investors expect.
+  "Low displacement and realistic expectations": >-
+    Combine low displacement with a fifteen percent expected return, and valuations finally rise:
+    market cap ends at about sixteen point four trillion.
+  "Lower expectations alone (expected ROI 15%)": >-
+    Lower expectations on their own are not enough. Employment still reaches zero and market cap ends near eight point two trillion.
+limitations:
+  - AI revenue is tied to tech employment, far more tightly than in reality
+  - Displacement is linear in infrastructure, with no saturation
+  - Market cap reacts only to the ROI gap; no rates or non-AI earnings
+  - P/E is meaningless once AI revenue reaches zero
+  - Parameters are illustrative, not estimated from company data
+outro: >-
+  The model ties AI revenue tightly to tech employment and lets displacement grow without limit,
+  so read the collapse as a property of those rules rather than a forecast. Open the model to try your own capex and displacement paths.
+link: notebooks.quantie.com/apps/ai_capex_dynamics.html

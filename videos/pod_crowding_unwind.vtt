@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:27.755
+Multistrategy platforms finance large gross books through prime brokers. As the financing spread rises, pods run smaller net longs, and to keep hitting their return target they run more gross: more longs and more shorts. Pods across platforms hold the same crowded longs and crowded shorts, and run hard drawdown stops. This model asks when a small squeeze in those crowded names turns into a self-reinforcing de-grossing cascade, and where the correction shows up.
+
+00:00:28.400 --> 00:01:02.271
+The setup. As funding costs rise, pods cut their net long and raise their gross, up to a prime broker cap. A quarter of every pod's longs and shorts sit in the same crowded baskets. Each pod halves its gross at about a four percent drawdown, and is stopped out for good three percent later. Crowded shorts are less liquid than crowded longs, and forced sellers can trade only a fifth of daily volume, so unwinds take days. On day twenty, a scheduled squeeze lifts the crowded shorts two percent and drops the crowded longs one percent.
+
+00:01:02.900 --> 00:01:14.868
+Cheap funding absorbs the squeeze. At one percent funding, gross is about four point three times equity. The squeeze moves the long short spread about three and a half percent, and no pod is stopped.
+
+00:01:15.500 --> 00:01:29.111
+Just below the tipping point (2.3%). At two point three percent, gross rises to about six times and crowded shorts to two and a half days of volume, yet the squeeze is still absorbed with no stop outs.
+
+00:01:29.800 --> 00:01:43.325
+Just above the tipping point (2.5%). At two and a half percent, the same squeeze cascades. Pods cut, then stop, over several days, and the spread falls about twenty one percent, while the index doesn't move.
+
+00:01:43.900 --> 00:01:54.951
+Expensive funding (3%). At three percent, gross is close to eight times equity. The spread falls about twenty three percent and every pod is stopped, with the index flat.
+
+00:01:55.600 --> 00:02:04.944
+No squeeze, no cascade. Remove the squeeze and nothing happens, even at three percent funding. The high gross book is fragile, but it needs a trigger.
+
+00:02:05.600 --> 00:02:17.739
+Crowding alone tips it (1% funding, 40% crowded). Cheap funding doesn't protect you once books overlap enough. At one percent funding but forty percent crowding, every pod is stopped.
+
+00:02:18.400 --> 00:02:30.432
+Gross cap as circuit breaker (3% funding, 6x cap). Capping gross at six times keeps crowded shorts below the tipping point, so the squeeze is absorbed even at three percent funding.
+
+00:02:31.000 --> 00:02:43.608
+Noisy market, 1% funding. Turn all the market noise back on and, at one percent funding, no pod is stopped. The index drawdown of about fourteen percent comes from ordinary volatility.
+
+00:02:44.300 --> 00:02:55.991
+Noisy market, 2% funding. On the same noisy path at two percent funding, the index drawdown is the same, but the spread falls about eighteen percent and every pod is stopped.
+
+00:02:56.600 --> 00:03:09.763
+The parameters are illustrative, so read the tipping point as a mechanism rather than a level, and the model leaves out margin calls and capital re-deployment. Open the model to try your own funding and crowding settings.

@@ -1,0 +1,50 @@
+# Narration for the silver supply dynamics explainer (model-video skill).
+# Scenario keys must match recipe names in guides/silver_supply_dynamics.json.
+tagline: A system dynamics model of how silver's structural deficit drains warehouse inventory, and who moves the price.
+intro: >-
+  Silver runs a small structural deficit: industrial demand, swollen by solar, slightly exceeds Western mine supply plus Chinese exports.
+  This model asks how long warehouse inventory can absorb that deficit before the price breaks out,
+  how much a Chinese export restriction speeds it up,
+  and how much retail sentiment and institutional counter-trading matter compared with the physical deficit itself.
+assumptions:
+  - Western supply 640 Moz/yr against 700 Moz/yr of industrial demand, both fixed
+  - Chinese export capacity starts at 80 Moz/yr and slowly decays
+  - Retail buying follows sentiment and pulls metal out of the warehouse
+  - Price grows when inventory is below its 300 Moz reference; floor $5, no ceiling
+  - Sentiment rises with price momentum, amplified by social media, damped by desks
+assumptions_say: >-
+  The key assumptions. Western mine supply is six hundred and forty million ounces a year against seven hundred million of industrial demand,
+  and neither responds to price. Chinese export capacity starts at eighty million ounces and slowly decays.
+  Retail buying follows sentiment and pulls metal out of the warehouse.
+  Price rises whenever inventory sits below its three hundred million ounce reference, with a five dollar floor and no ceiling.
+  And sentiment rises with price momentum, amplified by social media and damped by institutional desks.
+scenarios:
+  "Baseline: slow drain, then breakout": >-
+    Inventory drifts down to about a hundred and four million ounces over ten years while the price only triples, to about ninety one dollars.
+    Once the warehouse empties, around year twelve and a half, the price compounds without limit.
+  "Chinese export ban": >-
+    A Chinese export ban empties the warehouse by year five, about seven years earlier than the baseline,
+    and the price reaches about eight hundred and fifty six dollars by year ten.
+  "Silver Squeeze 2.0": >-
+    A retail squeeze has about the same effect as the ban. The warehouse empties around year five,
+    the price is about seven hundred and thirty five dollars at year ten, and retail holdings reach about one point three billion ounces.
+  "No institutional resistance": >-
+    Without the commodity desks trading against retail, the price at year ten is about a hundred and thirty seven dollars instead of ninety one.
+  "Full institutional suppression": >-
+    Full suppression kills retail sentiment entirely, yet the price still reaches about sixty three dollars at year ten
+    and keeps climbing, because the physical deficit alone drains the warehouse.
+  "Small surplus: Western supply 700 Moz/yr": >-
+    Raise Western supply to seven hundred million ounces and the deficit becomes a surplus.
+    Inventory builds and the price sinks to its five dollar floor and stays there.
+  "Reference inventory 150 (the notebook's COMEX tip)": >-
+    Lowering the reference inventory to a hundred and fifty, as the notebook suggests, makes three hundred million ounces look like a glut.
+    The price falls to five dollars by year four and recovers to only about two hundred and thirty three by year twenty four.
+limitations:
+  - Supply and demand don't respond to price; no thrifting, recycling or mine response
+  - Price has no equilibrium; it either compounds or decays to the $5 floor
+  - Retail holdings are never sold back
+  - Illustrative parameters; read the timing, not the dollar prices
+outro: >-
+  Supply and demand never respond to price here, so the model has no stable price between the floor and a runaway squeeze.
+  Read the timing and the comparison between scenarios rather than the dollar levels, and open the model to try your own.
+link: notebooks.quantie.com/apps/silver_supply_dynamics.html

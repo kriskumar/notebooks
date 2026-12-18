@@ -1,0 +1,45 @@
+# Narration for the mega-IPO index inclusion explainer (model-video skill).
+# Scenario keys must match recipe names in guides/ipo_index_reconstitution.json.
+tagline: A system dynamics model of what existing Nasdaq-100 members give up when four mega-IPOs join the index.
+intro: >-
+  If OpenAI, SpaceX, Anthropic and Cerebras list in close succession and join the Nasdaq hundred,
+  index funds have to buy them, and they pay for it by selling everything else in proportion to its weight.
+  This model asks how much weight the existing members give up, how fast,
+  and how large the resulting price pressure could be under different assumptions about arbitrage.
+assumptions:
+  - "Starting weights: NVDA 9%, MSFT 8%, AAPL 7%, everything else 76%"
+  - New entrants target 3.3% of the index, about $825B of float
+  - Inclusion closes the weight gap at 0.23/month, a half-life of about 3 months
+  - Price impact uses a flow multiplier M = 5 with arbitrage dampening 0.4
+  - Passive AUM ($0.35T) only converts weight flows into dollars, not into price impact
+assumptions_say: >-
+  The key assumptions. Nvidia starts at nine percent of the index, Microsoft at eight and Apple at seven.
+  The new entrants target three point three percent of the index, and inclusion closes that gap with a half-life of about three months.
+  Price impact uses a flow multiplier of five, with arbitrageurs absorbing forty percent of it.
+  Passive assets only turn the weight flow into dollars; they don't enter the price calculation.
+scenarios:
+  "Baseline: 3.3% of the index for four mega-IPOs": >-
+    The new entrants reach one point eight percent of the index by month three and about three point one six by month twelve.
+    Nvidia, Microsoft and Apple all take the same minus two point two eight percent hit in month one, because every member is sold in proportion to its weight.
+  "Bear case: arbitrage absorbs most of it (dampening 0.85)": >-
+    If arbitrageurs absorb most of the flow, as in the post twenty ten regime, the first month impact shrinks to about minus point five seven percent.
+  "Historical inclusion-effect regime (dampening 0.2)": >-
+    With thin arbitrage, as in the eighties and nineties, the first month impact deepens to about minus three percent.
+  "Stress: 10% target, thin arbitrage, M = 7": >-
+    A ten percent target with thin arbitrage and a bigger multiplier gives about minus thirteen point seven percent in month one,
+    and Nvidia's weight falls to eight point one percent.
+  "Russell-style front-loaded inclusion (rate 0.5)": >-
+    A faster, front-loaded schedule concentrates the pressure: about minus five percent in month one,
+    but only minus point six four percent by month three, with the gap almost closed.
+  "Bigger passive base ($2T tracked AUM)": >-
+    Raise tracked assets to two trillion dollars and Nvidia's forced selling rises to about one point three seven billion in month one,
+    but the price impact stays at minus two point two eight percent, because assets don't enter the price formula.
+limitations:
+  - Price impact ignores passive AUM, so it is an upper bound
+  - Impacts don't feed back into weights; no mean reversion
+  - One index only; SOXX and overlapping indices aren't modelled
+  - IPO float, lock-ups and eligibility rules are left out
+outro: >-
+  The price formula treats the whole index as rebalancing, so read it as an upper bound, and impacts never feed back into weights.
+  Open the model to try your own inclusion and arbitrage assumptions.
+link: notebooks.quantie.com/apps/ipo_index_reconstitution.html

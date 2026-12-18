@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 24.0
+ },
+ {
+  "name": "Baseline: current trajectory",
+  "start": 59.0
+ },
+ {
+  "name": "Capex arms race",
+  "start": 75.4
+ },
+ {
+  "name": "Rapid displacement",
+  "start": 91.7
+ },
+ {
+  "name": "Soft landing",
+  "start": 106.2
+ },
+ {
+  "name": "Low displacement (0.0003)",
+  "start": 123.6
+ },
+ {
+  "name": "Low displacement and realistic expectations",
+  "start": 144.2
+ },
+ {
+  "name": "Lower expectations alone (expected ROI 15%)",
+  "start": 158.1
+ },
+ {
+  "name": "Limitations",
+  "start": 171.3
+ }
+]

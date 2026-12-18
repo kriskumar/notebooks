@@ -1,0 +1,343 @@
+{
+ "title": "Multistrat funding costs and crowded unwinds",
+ "motivation": "Multistrategy platforms finance large gross books through prime brokers. As the financing spread on that leverage rises, pods are pushed to run **smaller net longs**. To keep hitting the platform's return target with less market beta, they run **more gross**: more longs *and* more shorts.\n\nThe question: does that shift create the conditions for **forced unwinds and large corrections**? Pods across platforms hold overlapping crowded longs and crowded shorts, and run hard drawdown stops. This toy model asks when a small shock in crowded names turns into a self-reinforcing de-grossing cascade, and *where* the correction shows up.",
+ "assumptions": [
+  "**Pod book choice.** Net long falls linearly with funding cost (30% of equity when funding is free, 0 at 4%). Gross solves `alpha*G + net*ERP - funding*(G+net)/2 = target` and is capped by the prime-broker limit. Higher funding therefore means lower net and higher gross.",
+  "**Crowding.** A fixed share (default 25%) of every pod's long book is the same crowded-long basket L, and the same share of its short book is the same crowded-short basket S. The rest is pod-specific and liquid.",
+  "**Risk rules.** Each pod halves gross when drawdown exceeds its cut level (about 4%, varying ±1% across pods) and is stopped out for good at cut + 3%. Between events, books are rebalanced to constant leverage, which is itself pro-cyclical.",
+  "**Liquidity.** Crowded shorts are less liquid than crowded longs (ADV of 0.3x versus 0.5x pod capital). Forced sellers can trade at most 20% of crowded ADV per day, so unwinds take days. Price impact is linear for small orders and square-root above 25% of ADV. It decays 5% a day as liquidity providers lean against it.",
+  "**Index.** The index absorbs aggregate *net* flow against very deep liquidity (20x pod capital). Unwinding a near-neutral book sells and buys in roughly equal size.",
+  "**Shocks.** One scheduled squeeze (S up 2%, L down 1% on day 20) plus random squeezes (3 a year, averaging 1%), on top of index, basket and pod-specific noise."
+ ],
+ "results": "1. **It is a tipping point, not a gradual rise.** In a quiet market the 2% squeeze is absorbed (spread drawdown about 3.4-3.9%, no pod stopped) up to about 2.3% funding. At 2.5% the same squeeze is amplified to a **21% L-S drawdown** and every pod is stopped out. The tipping point sits where crowded shorts reach roughly 2.5-2.7 days of ADV.\n2. **The correction is in the crowded factor, not the index.** In every cascade below, the index drawdown is unchanged (0% in a quiet market, identical across funding levels with noise). Low-net books unwind as long/short pairs. This is a crowding or momentum crash (Aug 2007, Jan 2021, 2024-25 multistrat de-grossing), not a beta crash.\n3. **Crowding and funding substitute for each other.** At 1% funding, moving the crowded share from 35% to 40% flips the outcome from no stop-outs to all pods stopped.\n4. **Gross caps are the circuit breaker.** At 3% funding, a 6x prime-broker gross cap keeps crowded shorts below the tipping point and the squeeze is absorbed.\n5. **Monte Carlo (companion numpy model, same mechanics, 400 one-year paths).** P(more than 25% of pods stopped) rises from 4% at 0% funding to 31% at 1.5%, 60% at 2% and 99.5% at 3%. The worst-1% index drawdown is the same with and without pod flows.",
+ "limitations": [
+  "Parameters are illustrative, not calibrated to any platform's books, ADV or stop rules. Read the tipping point as a mechanism, not a level.",
+  "Stopped pods never come back and capital is not re-allocated to new pods. Real platforms re-deploy, which shortens cascades.",
+  "There is one crowded long basket and one crowded short basket. Real crowding is spread over many overlapping names and factors.",
+  "Funding cost only sets the book. There is no margin call, haircut increase or prime-broker pull-back during the stress, all of which would make cascades worse.",
+  "Liquidity providers are passive (fixed impact decay). Opportunistic capital stepping in after large moves would dampen the tail."
+ ],
+ "output": "out",
+ "metric_labels": {
+  "out.summary.crowded_long_days_adv": "crowded longs (days of ADV)",
+  "out.summary.crowded_short_days_adv": "crowded shorts (days of ADV)",
+  "out.summary.gross_x_equity": "gross (x equity)",
+  "out.summary.index_max_drawdown_pct": "index max drawdown (%)",
+  "out.summary.mean_pod_return_pct": "mean pod return (%)",
+  "out.summary.net_pct": "net long (% equity)",
+  "out.summary.pods_stopped_pct": "pods stopped out (%)",
+  "out.summary.spread_max_drawdown_pct": "L-S spread max drawdown (%)",
+  "out.time_series.crowded_long_flow_pct_adv": "crowded-long net flow (% ADV)",
+  "out.time_series.index_pct": "index (cum %)",
+  "out.time_series.long_short_spread_pct": "crowded L-S spread (cum %)",
+  "out.time_series.pods_cut_pct": "pods with gross cut (%)",
+  "out.time_series.pods_stopped_pct": "pods stopped out (%)"
+ },
+ "recipes": [
+  {
+   "name": "Cheap funding absorbs the squeeze",
+   "settings": {
+    "funding_pct_sl": 1.0,
+    "sigma_mkt_bp_sl": 0.0,
+    "sigma_spread_bp_sl": 0.0,
+    "sigma_idio_bp_sl": 0.0,
+    "shock_rate_sl": 0.0,
+    "steps_sl": 60
+   },
+   "expect": "Gross about 4.3x, crowded shorts about 1.7 days of ADV. The squeeze moves the L-S spread about 3.4% and no pod is stopped.",
+   "check": {
+    "out.summary.spread_max_drawdown_pct": [
+     2.0,
+     5.0
+    ],
+    "out.summary.pods_stopped_pct": [
+     0.0,
+     0.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.index_max_drawdown_pct",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.long_short_spread_pct",
+    "out.time_series.pods_stopped_pct"
+   ]
+  },
+  {
+   "name": "Just below the tipping point (2.3%)",
+   "settings": {
+    "funding_pct_sl": 2.3,
+    "sigma_mkt_bp_sl": 0.0,
+    "sigma_spread_bp_sl": 0.0,
+    "sigma_idio_bp_sl": 0.0,
+    "shock_rate_sl": 0.0,
+    "steps_sl": 60
+   },
+   "expect": "Gross about 6.2x and crowded shorts about 2.5 days of ADV, yet still absorbed: spread drawdown under 5%, no stop-outs.",
+   "check": {
+    "out.summary.spread_max_drawdown_pct": [
+     2.0,
+     5.0
+    ],
+    "out.summary.pods_stopped_pct": [
+     0.0,
+     0.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.index_max_drawdown_pct",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.long_short_spread_pct",
+    "out.time_series.pods_cut_pct"
+   ]
+  },
+  {
+   "name": "Just above the tipping point (2.5%)",
+   "settings": {
+    "funding_pct_sl": 2.5,
+    "sigma_mkt_bp_sl": 0.0,
+    "sigma_spread_bp_sl": 0.0,
+    "sigma_idio_bp_sl": 0.0,
+    "shock_rate_sl": 0.0,
+    "steps_sl": 60
+   },
+   "expect": "The same 2% squeeze now cascades. Pods cut, then stop, over several days. The L-S spread falls about 21%, while the index drawdown stays at 0%.",
+   "check": {
+    "out.summary.spread_max_drawdown_pct": [
+     15.0,
+     30.0
+    ],
+    "out.summary.index_max_drawdown_pct": [
+     0.0,
+     0.5
+    ],
+    "out.summary.pods_stopped_pct": [
+     100.0,
+     100.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.long_short_spread_pct",
+    "out.time_series.pods_stopped_pct",
+    "out.time_series.crowded_long_flow_pct_adv"
+   ]
+  },
+  {
+   "name": "Expensive funding (3%)",
+   "settings": {
+    "funding_pct_sl": 3.0,
+    "sigma_mkt_bp_sl": 0.0,
+    "sigma_spread_bp_sl": 0.0,
+    "sigma_idio_bp_sl": 0.0,
+    "shock_rate_sl": 0.0,
+    "steps_sl": 60
+   },
+   "expect": "Gross about 7.8x, crowded shorts about 3.2 days of ADV. Spread drawdown about 23%, all pods stopped, index flat.",
+   "check": {
+    "out.summary.spread_max_drawdown_pct": [
+     18.0,
+     30.0
+    ],
+    "out.summary.index_max_drawdown_pct": [
+     0.0,
+     0.5
+    ],
+    "out.summary.pods_stopped_pct": [
+     100.0,
+     100.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.long_short_spread_pct",
+    "out.time_series.index_pct"
+   ]
+  },
+  {
+   "name": "No squeeze, no cascade",
+   "settings": {
+    "funding_pct_sl": 3.0,
+    "sigma_mkt_bp_sl": 0.0,
+    "sigma_spread_bp_sl": 0.0,
+    "sigma_idio_bp_sl": 0.0,
+    "shock_rate_sl": 0.0,
+    "shock_size_pct_sl": 0.0,
+    "steps_sl": 60
+   },
+   "expect": "The high-gross book is fragile but not self-igniting: with no squeeze, nothing happens. The trigger matters.",
+   "check": {
+    "out.summary.spread_max_drawdown_pct": [
+     0.0,
+     0.5
+    ],
+    "out.summary.pods_stopped_pct": [
+     0.0,
+     0.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.index_max_drawdown_pct",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.pods_stopped_pct",
+    "out.summary.spread_max_drawdown_pct"
+   ]
+  },
+  {
+   "name": "Crowding alone tips it (1% funding, 40% crowded)",
+   "settings": {
+    "funding_pct_sl": 1.0,
+    "crowded_share_pct_sl": 40.0,
+    "sigma_mkt_bp_sl": 0.0,
+    "sigma_spread_bp_sl": 0.0,
+    "sigma_idio_bp_sl": 0.0,
+    "shock_rate_sl": 0.0,
+    "steps_sl": 60
+   },
+   "expect": "Cheap funding no longer protects you once books overlap enough. At 35% crowded nothing happens; at 40%, every pod is stopped.",
+   "check": {
+    "out.summary.spread_max_drawdown_pct": [
+     15.0,
+     30.0
+    ],
+    "out.summary.pods_stopped_pct": [
+     100.0,
+     100.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.index_max_drawdown_pct",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.long_short_spread_pct",
+    "out.time_series.pods_stopped_pct"
+   ]
+  },
+  {
+   "name": "Gross cap as circuit breaker (3% funding, 6x cap)",
+   "settings": {
+    "funding_pct_sl": 3.0,
+    "gross_cap_sl": 6.0,
+    "sigma_mkt_bp_sl": 0.0,
+    "sigma_spread_bp_sl": 0.0,
+    "sigma_idio_bp_sl": 0.0,
+    "shock_rate_sl": 0.0,
+    "steps_sl": 60
+   },
+   "expect": "Capping gross at 6x keeps crowded shorts at about 2.5 days of ADV, below the tipping point. The squeeze is absorbed even at 3% funding.",
+   "check": {
+    "out.summary.spread_max_drawdown_pct": [
+     2.0,
+     5.0
+    ],
+    "out.summary.pods_stopped_pct": [
+     0.0,
+     0.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.index_max_drawdown_pct",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.pods_stopped_pct",
+    "out.summary.spread_max_drawdown_pct"
+   ]
+  },
+  {
+   "name": "Noisy market, 1% funding",
+   "settings": {
+    "funding_pct_sl": 1.0
+   },
+   "expect": "With all noise on (one path, seed 7): no stop-outs, spread drawdown about 4%, index drawdown about 14% from ordinary market volatility.",
+   "check": {
+    "out.summary.pods_stopped_pct": [
+     0.0,
+     10.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.spread_max_drawdown_pct",
+    "out.summary.index_max_drawdown_pct",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.long_short_spread_pct",
+    "out.time_series.index_pct",
+    "out.time_series.pods_stopped_pct"
+   ]
+  },
+  {
+   "name": "Noisy market, 2% funding",
+   "settings": {
+    "funding_pct_sl": 2.0
+   },
+   "expect": "Same path, same index drawdown (about 14%), but the squeeze plus noise cascades: spread drawdown about 18%, all pods stopped. Try other seeds to see how often 2% tips; the Monte Carlo says about 60% of years.",
+   "check": {
+    "out.summary.spread_max_drawdown_pct": [
+     10.0,
+     35.0
+    ],
+    "out.summary.pods_stopped_pct": [
+     50.0,
+     100.0
+    ]
+   },
+   "observe": [
+    "out.summary.gross_x_equity",
+    "out.summary.net_pct",
+    "out.summary.crowded_long_days_adv",
+    "out.summary.crowded_short_days_adv",
+    "out.summary.index_max_drawdown_pct",
+    "out.summary.mean_pod_return_pct"
+   ],
+   "plot": [
+    "out.time_series.long_short_spread_pct",
+    "out.time_series.index_pct",
+    "out.time_series.pods_stopped_pct"
+   ]
+  }
+ ]
+}

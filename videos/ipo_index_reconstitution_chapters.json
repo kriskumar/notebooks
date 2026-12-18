@@ -1,0 +1,38 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 23.5
+ },
+ {
+  "name": "Baseline: 3.3% of the index for four mega-IPOs",
+  "start": 48.9
+ },
+ {
+  "name": "Bear case: arbitrage absorbs most of it (dampening 0.85)",
+  "start": 70.6
+ },
+ {
+  "name": "Historical inclusion-effect regime (dampening 0.2)",
+  "start": 85.9
+ },
+ {
+  "name": "Stress: 10% target, thin arbitrage, M = 7",
+  "start": 98.0
+ },
+ {
+  "name": "Russell-style front-loaded inclusion (rate 0.5)",
+  "start": 114.1
+ },
+ {
+  "name": "Bigger passive base ($2T tracked AUM)",
+  "start": 130.2
+ },
+ {
+  "name": "Limitations",
+  "start": 149.7
+ }
+]

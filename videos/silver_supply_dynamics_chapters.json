@@ -1,0 +1,42 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 25.9
+ },
+ {
+  "name": "Baseline: slow drain, then breakout",
+  "start": 61.7
+ },
+ {
+  "name": "Chinese export ban",
+  "start": 79.5
+ },
+ {
+  "name": "Silver Squeeze 2.0",
+  "start": 92.7
+ },
+ {
+  "name": "No institutional resistance",
+  "start": 109.5
+ },
+ {
+  "name": "Full institutional suppression",
+  "start": 120.7
+ },
+ {
+  "name": "Small surplus: Western supply 700 Moz/yr",
+  "start": 135.3
+ },
+ {
+  "name": "Reference inventory 150 (the notebook's COMEX tip)",
+  "start": 150.5
+ },
+ {
+  "name": "Limitations",
+  "start": 170.7
+ }
+]

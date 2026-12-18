@@ -1,0 +1,38 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 31.5
+ },
+ {
+  "name": "Baseline: 6-month recovery",
+  "start": 65.6
+ },
+ {
+  "name": "Quick reopening (3-month recovery)",
+  "start": 83.1
+ },
+ {
+  "name": "Mined strait (12-month recovery)",
+  "start": 95.9
+ },
+ {
+  "name": "Long run: 60 months",
+  "start": 112.1
+ },
+ {
+  "name": "No hoarding",
+  "start": 130.7
+ },
+ {
+  "name": "Early, aggressive SPR (trigger $80, coefficient 0.2)",
+  "start": 138.4
+ },
+ {
+  "name": "Limitations",
+  "start": 157.6
+ }
+]

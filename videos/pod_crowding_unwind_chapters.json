@@ -1,0 +1,50 @@
+[
+ {
+  "name": "What the model asks",
+  "start": 0.0
+ },
+ {
+  "name": "Assumptions",
+  "start": 28.4
+ },
+ {
+  "name": "Cheap funding absorbs the squeeze",
+  "start": 62.9
+ },
+ {
+  "name": "Just below the tipping point (2.3%)",
+  "start": 75.5
+ },
+ {
+  "name": "Just above the tipping point (2.5%)",
+  "start": 89.8
+ },
+ {
+  "name": "Expensive funding (3%)",
+  "start": 103.9
+ },
+ {
+  "name": "No squeeze, no cascade",
+  "start": 115.6
+ },
+ {
+  "name": "Crowding alone tips it (1% funding, 40% crowded)",
+  "start": 125.6
+ },
+ {
+  "name": "Gross cap as circuit breaker (3% funding, 6x cap)",
+  "start": 138.4
+ },
+ {
+  "name": "Noisy market, 1% funding",
+  "start": 151.0
+ },
+ {
+  "name": "Noisy market, 2% funding",
+  "start": 164.3
+ },
+ {
+  "name": "Limitations",
+  "start": 176.6
+ }
+]

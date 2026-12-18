@@ -1,0 +1,51 @@
+# Narration for the Hormuz macro cascade explainer (model-video skill).
+# Scenario keys must match recipe names in guides/hormuzmacro.json.
+tagline: A system dynamics model of how a Strait of Hormuz closure spreads from oil into credit, fertiliser and food.
+intro: >-
+  A Strait of Hormuz closure is usually discussed as an oil price event.
+  Carlyle's A Crude Awakening argues the larger damage comes through second round channels:
+  oil feeds gas, gas feeds fertiliser, fertiliser feeds crop prices, and Gulf oil revenue no longer recycles into Western credit.
+  This model follows an eighteen and a half million barrel a day disruption through those channels over eighteen months,
+  and asks how much of the damage depends on how long the strait takes to reopen.
+assumptions:
+  - Supply starts 18.5 mb/d short and recovers with a 6-month time constant
+  - Oil starts at $90 and rises with the supply gap; it falls only if supply exceeds demand
+  - Demand is almost price-inelastic, plus hoarding above $90
+  - The SPR releases 0.04 mb/d per dollar above $100, capped at 4.4 mb/d
+  - Gulf oil revenue above $70 tightens Western credit through a 6-month delay
+  - Gas, fertiliser, naphtha and crop prices follow oil, crops with a 4-month lag
+assumptions_say: >-
+  The key assumptions. Supply starts eighteen and a half million barrels a day short and recovers over about six months.
+  Oil starts at ninety dollars and rises while demand exceeds supply; it only falls if supply overshoots.
+  Demand barely responds to price, apart from some hoarding. The strategic reserve releases only above a hundred dollars.
+  Gulf oil revenue above seventy dollars tightens Western credit with a six month delay,
+  and gas, fertiliser and crop prices follow oil, crops with a four month growing season lag.
+scenarios:
+  "Baseline: 6-month recovery": >-
+    Oil rises from ninety dollars to about a hundred and ten at month six and a hundred and twenty by month eighteen.
+    Inflation reaches thirteen point eight percent, and the credit index falls by about a third, to sixty seven point six.
+  "Quick reopening (3-month recovery)": >-
+    A three month reopening holds oil to a peak near a hundred and five dollars and crop prices barely move,
+    but the credit index still falls to about seventy four.
+  "Mined strait (12-month recovery)": >-
+    If the strait takes a year to clear, oil reaches about a hundred and forty five dollars at month eighteen and is still rising.
+    Credit falls to about sixty one and fertiliser prices rise thirty five percent.
+  "Long run: 60 months": >-
+    Run it for five years and supply is fully back, yet oil is still about a hundred and seven dollars, because the price only falls when supply overshoots.
+    The credit index keeps falling, to about twenty seven point six, so the long run damage comes from the credit loop.
+  "No hoarding": >-
+    Switch hoarding off and the oil peak falls by only about three dollars, to about a hundred and seventeen.
+  "Early, aggressive SPR (trigger $80, coefficient 0.2)": >-
+    Trigger the strategic reserve at eighty dollars and it runs at its full four point four million barrels a day.
+    Oil peaks near a hundred and five, and credit ends around seventy four instead of sixty seven point six.
+skip:
+  - "Disruption slider at 5 mb/d (no effect)"
+limitations:
+  - The 18.5 mb/d disruption size is hard-coded; the slider has no effect
+  - Oil has no way to mean-revert after the shock
+  - The credit index is stylised, with no mapping to spreads or lending
+  - No central-bank response, exchange rates or fuel substitution
+outro: >-
+  The model hard-codes the size of the disruption, has no way for oil to mean revert,
+  and uses a stylised credit index with no central bank response. Open the model to explore the channels yourself.
+link: notebooks.quantie.com/apps/hormuzmacro.html
