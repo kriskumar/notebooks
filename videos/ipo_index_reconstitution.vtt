@@ -12,17 +12,17 @@ Baseline: 3.3% of the index for four mega-IPOs. The new entrants reach one point
 00:01:10.600 --> 00:01:25.235
 Bear case: arbitrage absorbs most of it (dampening 0.85). If arbitrageurs absorb most of the flow, as in the post twenty ten regime, the first month impact shrinks to about minus point five seven percent.
 
-00:01:25.900 --> 00:01:37.271
+00:01:25.800 --> 00:01:37.171
 Historical inclusion-effect regime (dampening 0.2). With thin arbitrage, as in the eighties and nineties, the first month impact deepens to about minus three percent.
 
-00:01:38.000 --> 00:01:53.445
+00:01:37.800 --> 00:01:53.245
 Stress: 10% target, thin arbitrage, M = 7. A ten percent target with thin arbitrage and a bigger multiplier gives about minus thirteen point seven percent in month one, and Nvidia's weight falls to eight point one percent.
 
-00:01:54.100 --> 00:02:09.524
+00:01:53.900 --> 00:02:09.324
 Russell-style front-loaded inclusion (rate 0.5). A faster, front-loaded schedule concentrates the pressure: about minus five percent in month one, but only minus point six four percent by month three, with the gap almost closed.
 
-00:02:10.200 --> 00:02:29.016
+00:02:10.000 --> 00:02:28.816
 Bigger passive base ($2T tracked AUM). Raise tracked assets to two trillion dollars and Nvidia's forced selling rises to about one point three seven billion in month one, but the price impact stays at minus two point two eight percent, because assets don't enter the price formula.
 
-00:02:29.700 --> 00:02:41.689
+00:02:29.400 --> 00:02:41.389
 The price formula treats the whole index as rebalancing, so read it as an upper bound, and impacts never feed back into weights. Open the model to try your own inclusion and arbitrage assumptions.

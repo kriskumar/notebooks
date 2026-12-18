@@ -17,22 +17,22 @@
  },
  {
   "name": "Historical inclusion-effect regime (dampening 0.2)",
-  "start": 85.9
+  "start": 85.8
  },
  {
   "name": "Stress: 10% target, thin arbitrage, M = 7",
-  "start": 98.0
+  "start": 97.8
  },
  {
   "name": "Russell-style front-loaded inclusion (rate 0.5)",
-  "start": 114.1
+  "start": 113.9
  },
  {
   "name": "Bigger passive base ($2T tracked AUM)",
-  "start": 130.2
+  "start": 130.0
  },
  {
   "name": "Limitations",
-  "start": 149.7
+  "start": 149.4
  }
 ]
