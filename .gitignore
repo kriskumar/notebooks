@@ -181,3 +181,7 @@ test/
 .devbox
 # enforcing strict reproducibility not suitable for template
 devbox.lock
+
+# local marimo export output (CI rebuilds the site)
+apps/assets/
+apps/*.html
